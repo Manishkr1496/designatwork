@@ -1,0 +1,637 @@
+<?php function LandingBlock1_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<section
+    class="landing-block1-section"
+    id="<?php echo $editor->getId() ?>"
+    data-anchor="Content Block"
+    data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <?php 
+        $backgroundColor = $editor->getControlByName('BackgroundColor')->getValue();
+    ?>
+    <div class="landing-block1-section-back" style="background-color: <?php echo (empty($backgroundColor) ? "#3F2B56" : '#'.$backgroundColor) ?>;" >
+        <div class="container">
+            <div class="block1-hero-content-wrapper">
+                <div style="max-width: 850px;">
+                    <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+                </div>
+                <?php
+                    $book15MinChat = $editor->getControlByName("Book15MinChat");
+                    if(!$book15MinChat->isEmpty()):
+                        if($book15MinChat->isURL()):
+                ?>
+                <a href="<?php echo $book15MinChat->getURL() ?>" target="<?php echo $book15MinChat->getTarget() ?>" class="btn hvr-push book-15-min-chat-btn"><?php echo $book15MinChat->getLinkCaption() ?></a>
+                <?php   elseif($book15MinChat->isAnchor()): ?>
+                <a href="javascript:" onclick="$('html,body').animate({scrollTop: $('<?php echo $book15MinChat->getAnchor() ?>').offset().top - 85})" class="btn hvr-push book-15-min-chat-btn"><?php echo $book15MinChat->getLinkCaption() ?></a>
+                <?php elseif($book15MinChat->isModal()): ?>
+                <a href="#<?php echo $book15MinChat->getModal() ?>" data-toggle="modal" class="btn hvr-push book-15-min-chat-btn"><?php echo $book15MinChat->getLinkCaption() ?></a>
+                <?php   endif;
+                    endif; 
+                ?>
+                <?php 
+                    $babyImage = $editor->getControlByName('BabyImage')->getFullImage();
+                    if(empty($babyImage)){
+                        $babyImage = "assets/images/landing/hero-image2.png"; 
+                    }
+                ?>
+                <img src="<?php echo $babyImage; ?>" alt="img-responsive" class="hero-right-image img-responsive" />
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End of <section class="landing-block1-section"> -->
+<?php } ?>
+
+<?php function LandingBlock2_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<?php 
+    $backgroundColor = $editor->getControlByName('BackgroundColor')->getValue();
+?>
+<section
+    class="landing-block2-section" 
+    style="background: <?php echo (empty($backgroundColor) ? "#100138" : '#'.$backgroundColor) ?>;"
+    id="<?php echo $editor->getId() ?>"
+    data-anchor="Content Block"
+    data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <div class="left-block-content">
+                    <?php echo $editor->getControlByName('LeftColumnContent')->getValue(); ?>
+                </div>
+                <div class="visible-sm"><br /><br /></div>
+            </div>
+            <div class="col-md-7">
+                <div class="right-block-content">
+                    <?php echo $editor->getControlByName('RightColumnContent')->getValue(); ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End of <section class="landing-block2-section"> -->
+<?php } ?>
+
+<?php function LandingBlock3_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<?php 
+    $backgroundColor = $editor->getControlByName('BackgroundColor')->getValue();
+?>
+<section
+    class="landing-block3-section"  
+    style="background: <?php echo (empty($backgroundColor) ? "#F2F2F2" : '#'.$backgroundColor) ?>;"
+    id="<?php echo $editor->getId() ?>"
+    data-anchor="Content Block"
+    data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="container">
+        <div class="text-center">
+            <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+        </div>
+        <br /><br />
+        <ul class="block-content-list">
+            <?php
+                $blockContentList = $editor->getControlByName('BlockContentList')->getControls();
+                if(count($blockContentList) > 0): 
+            ?>
+                <?php foreach($blockContentList as $index => $entry): ?>
+                    <li>
+                        <div  class="block-content-item-box">
+                            <?php $linkUrl = $entry->getControlByName('LinkURL')->getValue(); ?>
+                            <?php if(empty($linkUrl)): ?>
+                                <img src="<?php echo $entry->getControlByName('Image')->getFullImage(); ?>" alt="Icon" class="img-responsive" style="margin: 0 auto;" />
+                                <h3 class="title">
+                                    <?php echo $entry->getControlByName('Header')->getValue(); ?>
+                                </h3>
+                            <?php else: ?>
+                            <a href="<?php echo $linkUrl; ?>">
+                                <img src="<?php echo $entry->getControlByName('Image')->getFullImage(); ?>" alt="Icon" class="img-responsive" style="margin: 0 auto;" />
+                            </a>
+                            <h3 class="title">
+                                <a href="<?php echo $linkUrl; ?>">
+                                    <?php echo $entry->getControlByName('Header')->getValue(); ?>
+                                </a>
+                            </h3>
+                            <?php endif; ?>
+                            <p class="desc">
+                                <?php echo $entry->getControlByName('Content')->getValue(); ?>
+                            </p>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            <?php else: ?>
+            <li>
+                <div  class="block-content-item-box">
+                    <img src="assets/images/landing-blocks/landing-block3-icon1.png" alt="Icon" class="img-responsive" style="margin: 0 auto;" />
+                    <h3 class="title">
+                        Game plan
+                    </h3>
+                    <p class="desc">
+                        Customized monthly plan and marketing vision to help meet your business objectives
+                    </p>
+                </div>
+            </li>
+            <li>
+                <div  class="block-content-item-box">
+                    <img src="assets/images/landing-blocks/landing-block3-icon2.png" alt="Icon" class="img-responsive" style="margin: 0 auto;" />
+                    <h3 class="title">
+                        Brand Consistency
+                    </h3>
+                    <p class="desc">
+                        Creation of all marketing and sales collateral for brand consistency
+                    </p>
+                </div>
+            </li>
+            <li>
+                <div  class="block-content-item-box">
+                    <img src="assets/images/landing-blocks/landing-block3-icon3.png" alt="Icon" class="img-responsive" style="margin: 0 auto;" />
+                    <h3 class="title">
+                        Expert Business GuidAnce
+                    </h3>
+                    <p class="desc">
+                        Our company's collective marketing knowledge and recommendations
+                    </p>
+                </div>
+            </li>
+            <li>
+                <div  class="block-content-item-box">
+                    <img src="assets/images/landing-blocks/landing-block3-icon4.png" alt="Icon" class="img-responsive" style="margin: 0 auto;" />
+                    <h3 class="title">
+                        Single Point Of Contact
+                    </h3>
+                    <p class="desc">
+                        A single contact for planning, writing, designing and programing work all you do is review and approve (about a 2 hour/month time commitment)
+                    </p>
+                </div>
+            </li>
+            <li>
+                <div  class="block-content-item-box">
+                    <img src="assets/images/landing-blocks/landing-block3-icon5.png" alt="Icon" class="img-responsive" style="margin: 0 auto;" />
+                    <h3 class="title">
+                        Set Budget
+                    </h3>
+                    <p class="desc">
+                        Customized monthly plan and marketing vision to help meet your business objectives
+                    </p>
+                </div>
+            </li>
+            <li>
+                <div  class="block-content-item-box">
+                    <img src="assets/images/landing-blocks/landing-block3-icon6.png" alt="Icon" class="img-responsive" style="margin: 0 auto;" />
+                    <h3 class="title">
+                        Monthly Reporting
+                    </h3>
+                    <p class="desc">
+                        Monthly status reports for total transparency
+                    </p>
+                </div>
+            </li>
+            <?php endif; ?>
+        </ul>
+    </div>
+</section>
+<!-- End of <section class="landing-block3-section"> -->
+
+<?php } ?>
+
+<?php function LandingBlock4_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<?php 
+    $backgroundColor = $editor->getControlByName('BackgroundColor')->getValue();
+?>
+<section
+    class="landing-block4-section" 
+    style="background: <?php echo (empty($backgroundColor) ? "#512D6D" : '#'.$backgroundColor) ?>;"
+    id="<?php echo $editor->getId() ?>"
+    data-anchor="Content Block"
+    data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="landing-block4-section-back">
+        <div class="container">
+            <div class="left-content-block">
+                <div style="max-width: 530px; margin: 0 auto;" class="text-center">
+                    <?php echo $editor->getControlByName('Content')->getValue(); ?>
+                    <br />
+                    <?php
+                        $book15MinChat = $editor->getControlByName("Book15MinChat");
+                        if(!$book15MinChat->isEmpty()):
+                            if($book15MinChat->isURL()):
+                    ?>
+                    <a href="<?php echo $book15MinChat->getURL() ?>" target="<?php echo $book15MinChat->getTarget() ?>" class="btn hvr-push book-15-min-chat-btn"><?php echo $book15MinChat->getLinkCaption() ?></a>
+                    <?php   elseif($book15MinChat->isAnchor()): ?>
+                    <a href="javascript:" onclick="$('html,body').animate({scrollTop: $('<?php echo $book15MinChat->getAnchor() ?>').offset().top - 85})" class="btn hvr-push book-15-min-chat-btn"><?php echo $book15MinChat->getLinkCaption() ?></a>
+                    <?php elseif($book15MinChat->isModal()): ?>
+                    <a href="#<?php echo $book15MinChat->getModal() ?>" data-toggle="modal" class="btn hvr-push book-15-min-chat-btn"><?php echo $book15MinChat->getLinkCaption() ?></a>
+                    <?php   endif;
+                        endif; 
+                    ?>
+                </div>
+            </div>
+        </div>
+        <?php 
+            $image = $editor->getControlByName('Image')->getFullImage();
+            if(empty($image)){
+                $image = "assets/images/landing-blocks/landing-block4-image.png"; 
+            }
+        ?>
+        <img src="<?php echo $image; ?>" alt="Image" class="img-responsive landing-block4-right-image" />
+    </div>
+</section>
+<!-- End of <section class="landing-block4-section"> -->
+
+<?php } ?>
+
+<?php function LandingBlock5_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<?php 
+    $backgroundColor = $editor->getControlByName('BackgroundColor')->getValue();
+?>
+<section
+    class="landing-block5-section" 
+    style="background: <?php echo (empty($backgroundColor) ? "#fff" : '#'.$backgroundColor) ?>;"
+    id="<?php echo $editor->getId() ?>"
+    data-anchor="Content Block"
+    data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+<section >
+    <div class="container">
+        <div style="max-width: 830px; margin: 0 auto;" class="text-center">
+            <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+        </div>
+        <br /><br />
+        <ul class="logo-list-box">
+            <?php
+                $logoList = $editor->getControlByName('LogoList')->getControls();
+                if(count($logoList) > 0): 
+            ?>
+                <?php foreach($logoList as $index => $entry): ?>
+                    <li>
+                        <div class="logo-image-box">
+                            <img src="<?php echo $entry->getControlByName('Image')->getFullImage(); ?>" alt="<?php echo $entry->getControlByName('Header')->getValue(); ?>" class="img-responsive" />
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            <?php else: ?>
+            <li>
+                <div class="logo-image-box">
+                    <img src="assets/images/landing-blocks/landing-block5-logo1.png" alt="Logo" class="img-responsive" />
+                </div>
+            </li>
+            <li>
+                <div class="logo-image-box">
+                    <img src="assets/images/landing-blocks/landing-block5-logo2.png" alt="Logo" class="img-responsive" />
+                </div>
+            </li>
+            <li>
+                <div class="logo-image-box">
+                    <img src="assets/images/landing-blocks/landing-block5-logo3.png" alt="Logo" class="img-responsive" />
+                </div>
+            </li>
+            <li>
+                <div class="logo-image-box">
+                    <img src="assets/images/landing-blocks/landing-block5-logo4.png" alt="Logo" class="img-responsive" />
+                </div>
+            </li>
+            <li>
+                <div class="logo-image-box">
+                    <img src="assets/images/landing-blocks/landing-block5-logo5.png" alt="Logo" class="img-responsive" />
+                </div>
+            </li>
+            <?php endif; ?>
+        </ul>
+    </div>
+</section>
+<!-- End of <section class="landing-block5-section"> --> 
+
+<?php } ?>
+
+<?php function LandingBlock6_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<?php 
+    $backgroundColor = $editor->getControlByName('BackgroundColor')->getValue();
+?>
+<section
+    class="landing-block6-section" 
+    style="background: <?php echo (empty($backgroundColor) ? "#4298B5" : '#'.$backgroundColor) ?>;"
+    id="<?php echo $editor->getId() ?>"
+    data-anchor="Content Block"
+    data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="container">
+        <div style="max-width: 770px; margin: 0 auto;" class="text-center">
+            <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+        </div>
+        <br /><br />
+        <div>
+            <div class="row">
+                <?php
+                    $blockContentList = $editor->getControlByName('BlockContentList')->getControls();
+                    if(count($blockContentList) > 0): 
+                ?>
+                    <?php foreach($blockContentList as $index => $entry): ?>
+                        <div class="col-sm-6">
+                            <div class="linkedin-item-box">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <img src="<?php echo $entry->getControlByName('Image')->getFullImage(); ?>" alt="Icon" />
+                                    </div>
+                                    <div class="media-body">
+                                        <h4>
+                                            <?php echo $entry->getControlByName('Header')->getValue(); ?>
+                                        </h4>
+                                        <h5>
+                                            <?php echo $entry->getControlByName('SubHeader')->getValue(); ?>
+                                        </h5>
+                                    </div>
+                                    <div class="media-right text-right">
+                                        <?php $rightIcon = $entry->getControlByName('BackgroundImage')->getFullImage(); ?>
+                                        <?php if(!empty($rightIcon)): ?>
+                                            <a href="<?php echo $entry->getControlByName('LinkURL')->getValue(); ?>">
+                                                <img src="<?php echo $rightIcon; ?>" alt="Icon" />
+                                            </a>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                                <br />
+                                <p>
+                                    <?php echo $entry->getControlByName('Content')->getValue(); ?>
+                                </p>
+                            </div>
+                            <br />      
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                <div class="col-sm-6">
+                    <div class="linkedin-item-box">
+                        <div class="media">
+                            <div class="media-left">
+                                <img src="assets/images/landing-blocks/landing-block6-icon1.png" alt="Icon" />
+                            </div>
+                            <div class="media-body">
+                                <h4>
+                                    Bill Bragman
+                                </h4>
+                                <h5>
+                                    YakGear
+                                </h5>
+                            </div>
+                            <div class="media-right text-right">
+                                <img src="assets/images/landing-blocks/landing-block6-icon2.png" alt="Icon" />
+                            </div>
+                        </div>
+                        <br />
+                        <p>
+                            "It was important for us to find someone to help us voice our ideas, project our pride and show the strength our company has built over time. After a few clicks and a phone call, we obtained just that with Design At Work. Big listening ears, great minds bonding what we are and what we want to become and skilled hands putting it all together in our first successful campaign."
+                        </p>
+                    </div>
+                    <br />      
+                </div>
+                <div class="col-sm-6">
+                    <div class="linkedin-item-box">
+                        <div class="media">
+                            <div class="media-left">
+                                <img src="assets/images/landing-blocks/landing-block6-icon3.png" alt="Icon" />
+                            </div>
+                            <div class="media-body">
+                                <h4>
+                                    Erin Cassidy
+                                </h4>
+                                <h5>
+                                    Nexus Health Systems
+                                </h5>
+                            </div>
+                            <div class="media-right text-right">
+                                <img src="assets/images/landing-blocks/landing-block6-icon2.png" alt="Icon" />
+                            </div>
+                        </div>
+                        <br />
+                        <p>
+                            "Design At Work has quickly become a go-to resource for me and provides tremendously more value that what you would consider "traditional marketing services". They are constantly looking for new and creative ways for me to grow my business, while reducing costs, everything from recruiting strategies to corporate events. They get things done! I feel like I have a dedicated team of marketing (and so much more) ninjas!"
+                        </p>
+                    </div>
+                </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End of <section class="landing-block6-section"> -->
+
+<?php } ?>
+
+<?php function LandingBlock7_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<?php 
+    $backgroundColor = $editor->getControlByName('BackgroundColor')->getValue();
+?>
+<section
+    class="landing-block7-section"  
+    style="background: <?php echo (empty($backgroundColor) ? "#fff" : '#'.$backgroundColor) ?>;"
+    id="<?php echo $editor->getId() ?>"
+    data-anchor="Content Block"
+    data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="container">
+        <?php
+            $blockContentList = $editor->getControlByName('BlockContentList')->getControls();
+        ?>
+        <div class="row">
+            <div class="col-xs-12 col-sm-8">
+                <?php echo $editor->getControlByName('Heading')->getValue(); ?>   
+            </div>
+            <?php if(count($blockContentList) > 3): ?>
+            <div class="col-xs-4 text-right hidden-xs">
+                <a href="javascript:;" onclick="$('.other-services-list-box').slideDown(); $(this).hide();" class="load-more-link">Load more <span class="fa fa-angle-right"></span></a>
+            </div>
+            <?php endif; ?>
+        </div>
+        <hr class="horizontal-line" />
+        <div class="row">
+            <?php if(count($blockContentList) > 0): ?>
+                <?php foreach($blockContentList as $index => $entry): ?>
+                    <?php if($index <= 2): ?>
+                        <div class="col-sm-4">
+                            <div class="service-item-box">
+                                <h4 class="title">
+                                    <a href="<?php echo $entry->getControlByName('LinkURL')->getValue(); ?>">
+                                        <?php echo $entry->getControlByName('Header')->getValue(); ?>
+                                    </a>
+                                </h4>       
+                                <p class="desc">
+                                    <?php echo $entry->getControlByName('Content')->getValue(); ?>
+                                </p>
+                            </div>
+                            <div class="visible-xs"><br /></div>
+                        </div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            <?php else: ?>
+            <div class="col-sm-4">
+                <div class="service-item-box">
+                    <h4 class="title">
+                        <a href="#">web Design</a>
+                    </h4>       
+                    <p class="desc">
+                        Quodsi fuisset similique an pro. Pro reque semper pertinax cu, mei ei erat ancillae maluisset, dicam tollit accusam sed an. Et nisl reprehend
+                        per set amet
+                    </p>
+                </div>
+                <div class="visible-xs"><br /></div>
+            </div>
+            <div class="col-sm-4">
+                <div class="service-item-box">
+                    <h4 class="title">
+                        <a href="#">branding</a>
+                    </h4>       
+                    <p class="desc">
+                        Meis principes id ius. Ex agam salutatus repudiandae pro. Eu suavitate persecuti cotidieque nec. Id sit iisque laoreet tractatos. Ea nec volumus percipit adolescens, vix no repudiare urbanitas
+                    </p>
+                </div>
+                <div class="visible-xs"><br /></div>
+            </div>
+            <div class="col-sm-4">
+                <div class="service-item-box">
+                    <h4 class="title">
+                        <a href="#">
+                            Marketing
+                        </a>
+                    </h4>       
+                    <p class="desc">
+                        Nec ad consul saperet eleifend, congue verear dissentiet sed te. Te dolores reprehendunt pri, ut sit erant facilis scripserit, no blandit euripidis ius
+                    </p>
+                </div>
+            </div>
+            <?php endif; ?>
+        </div>
+        <br />
+        <?php if(count($blockContentList) > 3): ?>
+        <div class="visible-xs">
+            <a href="javascript:;" onclick="$('.other-services-list-box').slideDown(); $(this).hide();" class="load-more-link">Load more <span class="fa fa-angle-right"></span></a>
+        </div>
+        <?php endif; ?>
+        <?php if(count($blockContentList) > 3): ?>
+            <div class="row other-services-list-box" style="display: none;">
+                <?php foreach($blockContentList as $index => $entry): ?>
+                    <?php if($index > 2): ?>
+                        <div class="col-sm-4">
+                            <div class="service-item-box">
+                                <h4 class="title">
+                                    <a href="<?php echo $entry->getControlByName('LinkURL')->getValue(); ?>">
+                                        <?php echo $entry->getControlByName('Header')->getValue(); ?>
+                                    </a>
+                                </h4>       
+                                <p class="desc">
+                                    <?php echo $entry->getControlByName('Content')->getValue(); ?>
+                                </p>
+                            </div>
+                            <div class="visible-xs"><br /></div>
+                        </div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+        
+        <?php /*
+        <div class="row other-services-list-box" style="display: none;">
+            <div class="col-sm-4">
+                <div class="service-item-box">
+                    <h4 class="title">
+                        <a href="#">web Design</a>
+                    </h4>       
+                    <p class="desc">
+                        Quodsi fuisset similique an pro. Pro reque semper pertinax cu, mei ei erat ancillae maluisset, dicam tollit accusam sed an. Et nisl reprehend
+                        per set amet
+                    </p>
+                </div>
+                <div class="visible-xs"><br /></div>
+            </div>
+            <div class="col-sm-4">
+                <div class="service-item-box">
+                    <h4 class="title">
+                        <a href="#">branding</a>
+                    </h4>       
+                    <p class="desc">
+                        Meis principes id ius. Ex agam salutatus repudiandae pro. Eu suavitate persecuti cotidieque nec. Id sit iisque laoreet tractatos. Ea nec volumus percipit adolescens, vix no repudiare urbanitas
+                    </p>
+                </div>
+                <div class="visible-xs"><br /></div>
+            </div>
+            <div class="col-sm-4">
+                <div class="service-item-box">
+                    <h4 class="title">
+                        <a href="#">
+                            Marketing
+                        </a>
+                    </h4>       
+                    <p class="desc">
+                        Nec ad consul saperet eleifend, congue verear dissentiet sed te. Te dolores reprehendunt pri, ut sit erant facilis scripserit, no blandit euripidis ius
+                    </p>
+                </div>
+                <div class="visible-xs"><br /></div>
+            </div>
+        </div>
+        */ ?>
+        <br /><br />
+        <div class="row">
+            <div class="col-sm-8">
+                <?php
+                    $book15MinChat = $editor->getControlByName("Book15MinChat");
+                    if(!$book15MinChat->isEmpty()):
+                        if($book15MinChat->isURL()):
+                ?>
+                <a href="<?php echo $book15MinChat->getURL() ?>" target="<?php echo $book15MinChat->getTarget() ?>" class="btn hvr-push book-15-min-chat-btn"><?php echo $book15MinChat->getLinkCaption() ?></a>&nbsp;&nbsp;
+                <?php   elseif($book15MinChat->isAnchor()): ?>
+                <a href="javascript:" onclick="$('html,body').animate({scrollTop: $('<?php echo $book15MinChat->getAnchor() ?>').offset().top - 85})" class="btn hvr-push book-15-min-chat-btn"><?php echo $book15MinChat->getLinkCaption() ?></a>&nbsp;&nbsp;
+                <?php elseif($book15MinChat->isModal()): ?>
+                <a href="#<?php echo $book15MinChat->getModal() ?>" data-toggle="modal" class="btn hvr-push book-15-min-chat-btn"><?php echo $book15MinChat->getLinkCaption() ?></a>&nbsp;&nbsp;
+                <?php   endif;
+                    endif; 
+                ?>
+                 <?php
+                    $learnMoreAboutUs = $editor->getControlByName("learnMoreAboutUs");
+                    if(!$learnMoreAboutUs->isEmpty()):
+                        if($learnMoreAboutUs->isURL()):
+                ?>
+                <a href="<?php echo $learnMoreAboutUs->getURL() ?>" target="<?php echo $learnMoreAboutUs->getTarget() ?>" class="btn hvr-push learn-more-about-us-btn"><?php echo $learnMoreAboutUs->getLinkCaption() ?></a>
+                <?php   elseif($learnMoreAboutUs->isAnchor()): ?>
+                <a href="javascript:" onclick="$('html,body').animate({scrollTop: $('<?php echo $learnMoreAboutUs->getAnchor() ?>').offset().top - 85})" class="btn hvr-push learn-more-about-us-btn"><?php echo $learnMoreAboutUs->getLinkCaption() ?></a>
+                <?php elseif($learnMoreAboutUs->isModal()): ?>
+                <a href="#<?php echo $learnMoreAboutUs->getModal() ?>" data-toggle="modal" class="btn hvr-push learn-more-about-us-btn"><?php echo $learnMoreAboutUs->getLinkCaption() ?></a>
+                <?php   endif;
+                    endif; 
+                ?>
+                <div class="visible-xs"><br /></div>
+            </div>
+            <div class="col-sm-4">
+                <?php 
+                    $facebookLinkUrl = $editor->getControlByName('FacebookLinkUrl')->getValue();
+                    $twitterLinkUrl = $editor->getControlByName('TwitterLinkUrl')->getValue();
+                    $linkedLinkUrl = $editor->getControlByName('LinkedInLinkUrl')->getValue();
+                    $instagramLinkUrl = $editor->getControlByName('InstagramLinkUrl')->getValue();
+                ?>
+                <ul class="social-list-box">
+                    <li>
+                        <span class="title">Find us</span>
+                    </li>
+                    <?php if(!empty($facebookLinkUrl)): ?>
+                    <li>
+                        <a href="<?php echo $facebookLinkUrl; ?>" target="_blank"><span class="fa fa-facebook-square"></span></a>
+                    </li>
+                    <?php endif; ?>
+                    <?php if(!empty($instagramLinkUrl)): ?>
+                    <li>
+                        <a href="<?php echo $instagramLinkUrl; ?>" target="_blank"><span class="fa fa-instagram"></span></a>
+                    </li>
+                    <?php endif; ?>
+                    <?php if(!empty($linkedLinkUrl)): ?>
+                    <li>
+                        <a href="<?php echo $linkedLinkUrl; ?>" target="_blank"><span class="fa fa-linkedin"></span></a>
+                    </li>
+                    <?php endif; ?>
+                    <?php if(!empty($twitterLinkUrl)): ?>
+                    <li>
+                        <a href="<?php echo $twitterLinkUrl; ?>" target="_blank"><span class="fa fa-twitter"></span></a>
+                    </li>
+                    <?php endif; ?>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End of <section class="landing-block7-section" -->
+
+<?php } ?>

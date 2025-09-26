@@ -1,0 +1,168 @@
+/*How to do it page CSSs*/
+.how-we-do-it-hero-section{
+    width: 100%;
+}
+.how-we-do-it-hero-section-back{
+    height: 545px;
+}
+.how-we-do-it-hero-content-wrapper{
+    width: 100%;
+    height: 545px;
+    position: relative;
+}
+.how-we-do-it-hero-content-box{
+    position: absolute;
+    bottom: 14%;
+    left: 0;
+    right: 0;
+}
+.how-we-do-it-hero-content-box .heading{
+    font-size: 80px;
+    color: #fff;
+    text-transform: uppercase;
+}
+.how-we-do-it-hero-content-box .desc{
+    font-size: 24px;
+    color: #fff;
+    line-height: 1.4em;
+    padding-top: 15px;
+    max-width: 970px;
+    margin: 0 auto;
+}
+
+.single-column-content-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 40px;
+}
+.single-column-content-section .content-box{
+    font-size: 17px;
+    color: #3f2b56;
+    line-height: 1.5em;
+}
+
+.marketing-department-section{
+    width: 100%;
+    padding-top: 20px;
+}
+.marketing-department-section .heading{
+    font-size: 30px;
+    color: #3f2b56;
+    line-height: 1.4em;
+    text-align: center;
+}
+.marketing-department-list-box-wrapper{
+    width: 100%;
+    padding-top: 30px;
+    padding-bottom: 20px;
+    background-color: #00929f;
+}
+.marketing-department-list-box{
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+.marketing-department-list-box > li{
+    display: inline-block;
+    width: 24.5%;
+    vertical-align: middle;
+}
+.marketing-department-item-box{
+    margin: 7px;
+    position: relative;
+    z-index: 5;
+}
+.marketing-department-item-box .title{
+    font-size: 14px;
+    color: #fff;
+    text-transform: uppercase;
+    padding-top: 8px;
+}
+.horizontal-line-img{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 40%;
+    z-index: 4;
+}
+
+
+.lets-talk-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    text-align: center;
+}
+.lets-talk-section .heading{
+    font-size: 30px;
+    color: #50456d;
+    text-transform: uppercase;
+}
+.lets-talk-section .sub-heading{
+    font-size: 14px;
+    color: #3f2b56;
+}
+.lets-talk-about-it-btn{
+    width: 180px;
+    height: 45px;
+    font-size: 14px;
+    color: #00919e;
+    background-color: #fff;
+    border-color: #00919e;
+    padding-top: 12px;
+    border-radius: 0;
+}
+.lets-talk-about-it-btn:hover,
+.lets-talk-about-it-btn:active,
+.lets-talk-about-it-btn:focus{
+    color: #00919e;
+}
+
+
+
+
+@media(max-width: 767px){
+    .how-we-do-it-hero-content-box .desc{
+        font-size: 16px;
+    }    
+    .how-we-do-it-hero-content-box .heading{
+        font-size: 26px;
+    }
+    .how-we-do-it-hero-section-back{
+        height: auto;
+        padding-top: 100px;
+        padding-bottom: 50px;
+    }
+    .how-we-do-it-hero-content-wrapper{
+        height: auto;
+    }
+    .how-we-do-it-hero-content-box{
+        position: static;
+    }
+    .marketing-department-section .heading{
+        font-size: 23px;
+    }
+    .single-column-content-section{
+        padding-bottom: 15px;
+    }
+    .marketing-department-list-box > li{
+        width: 49%;
+    }
+    .lets-talk-section .heading{
+        font-size: 24px;
+    }
+    
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    .how-we-do-it-hero-content-box .heading{
+        font-size: 66px;
+    }    
+    
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

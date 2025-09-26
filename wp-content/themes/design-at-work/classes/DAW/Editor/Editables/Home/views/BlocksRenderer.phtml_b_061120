@@ -1,0 +1,634 @@
+<?php function HomeBlock1_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<section
+    class="home-hero-section"
+    id="<?php echo $editor->getId() ?>"
+    data-anchor="Hero Block"
+    data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="home-hero-section-back setBackground">
+        <div class="carousel slide" id="bannerCarousel">
+            <div class="carousel-inner">
+                <div class="item active"
+                     data-down-arrow="assets/images/home/icon-scroll-down.png"
+                     data-baby-head="assets/images/home/hero-baby-purple.png"
+                     style="background-image: url(assets/images/home/hero-banner-purple.png);"></div>
+                <div class="item"
+                     data-down-arrow="assets/images/home/icon-scroll-down-red.png"
+                     data-baby-head="assets/images/home/hero-baby-red.png"
+                     style="background-image: url(assets/images/home/hero-banner-red.png)"></div>
+                <div class="item"
+                     data-down-arrow="assets/images/home/icon-scroll-down-tan.png"
+                     data-baby-head="assets/images/home/hero-baby-tan.png"
+                     style="background-image: url(assets/images/home/hero-banner-tan.png)"></div>
+            </div>
+        </div>
+        <div class="hero-content-box-content-wrapper">
+            <div class="hero-content-box-wrapper">
+                <div class="container">
+                    <div class="hero-content-box">
+                        <?php echo $editor->getControlByName("Content1")->getValue(); ?>
+                    </div>
+                    <div class="grow-your-bady-box">
+                        <div class="fontWeightOpenSansBold heading">
+                            <?php echo $editor->getControlByName("Content2")->getValue(); ?>
+                        </div>
+                        <br />
+                        <div class="text-center">
+                            <span class="go-to-bottom" onclick="$('body,html').animate({scrollTop: $('.two-column-content-section').offset().top})"><img id="downArrow" src="assets/images/home/icon-scroll-down.png" alt="Image" class="img-responsive" /></span>
+                        </div>
+                    </div>
+                    <div id="babyHeadContainer">
+                        <img id="babyHead" alt="" src="assets/images/home/hero-baby-purple.png" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<?php }
+
+function HomeBlock2_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<section
+    class="two-column-content-section"
+    id="<?php echo $editor->getId() ?>"
+    data-anchor="Content Block"
+    data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="left-column-content fontWeightOpenSansLight">
+                    <?php echo $editor->getControlByName("LeftColumn")->getValue(); ?>
+                </div>
+                <div class="visible-xs"><br /><br /></div>
+            </div>
+            <div class="col-sm-6">
+                <div class="right-column-content fontWeightOpenSansLight">
+                    <?php echo $editor->getControlByName("RightColumn")->getValue(); ?>
+                    <?php
+                        $link = $editor->getControlByName("Link");
+                        if(!empty($link->getLinkCaption())):
+                    ?>
+                        <br />
+                        <?php if($link->isURL()): ?>
+                            <a href="<?php echo $link->getURL() ?>" target="<?php echo $link->getTarget() ?>" class="btn hvr-push see-what-can-we-do-btn fontWeightOpenSansBold"><?php echo $link->getLinkCaption() ?></a>
+                        <?php elseif($link->isAnchor()): ?>
+                            <a href="#<?php echo $link->getAnchor() ?>" data-cms-anchor="true" class="btn hvr-push see-what-can-we-do-btn fontWeightOpenSansBold"><?php echo $link->getLinkCaption() ?></a>
+                        <?php elseif($link->isModal()): ?>
+                            <a href="#<?php echo $link->getModal() ?>" data-toggle="modal" class="btn hvr-push see-what-can-we-do-btn fontWeightOpenSansBold"><?php echo $link->getLinkCaption() ?></a>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<?php }
+
+function HomeBlock3_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<section
+    class="home-cta-list-section"
+    id="<?php echo $editor->getId() ?>"
+    data-anchor="CTA Block"
+    data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6 col-md-7">
+                <div class="work-info-item-box">
+                    <a href="<?php echo $editor->getControlByName('CTA1Link')->getValue() ?>">
+                        <?php
+                            $CTAImage = $editor->getControlByName('CTA1Image')->getFullImage();
+                            if(empty($CTAImage)):
+                        ?>
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(assets/images/home/home-page-imgge1.jpg);" />
+                        <?php else: ?>
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(<?php echo $CTAImage ?>);" />
+                        <?php endif; ?>
+                    </a>
+                    <a href="<?php echo $editor->getControlByName('CTA1Link')->getValue() ?>" class="info-box fontWeightOpenSansNormal slide-right bg-green">
+                        <?php echo $editor->getControlByName('CTA1Content')->getValue() ?>
+                        <br />
+                        <img src="assets/images/home/icon-arrow.png" alt="Arrow" />
+                    </a>
+                </div>
+                <div class="visible-xs"><br /></div>
+            </div>
+            <div class="col-sm-6 col-md-5">
+                <div class="work-info-item-box">
+                    <a href="<?php echo $editor->getControlByName('CTA2Link')->getValue() ?>">
+                        <?php
+                            $CTAImage = $editor->getControlByName('CTA2Image')->getFullImage();
+                            if(empty($CTAImage)):
+                        ?>
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(assets/images/home/home-page-imgge2.jpg);" />
+                        <?php else: ?>
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(<?php echo $CTAImage ?>);" />
+                        <?php endif; ?>
+                    </a>
+                    <a href="<?php echo $editor->getControlByName('CTA2Link')->getValue() ?>" class="info-box fontWeightOpenSansNormal bg-orange slide-bottom">
+                        <?php echo $editor->getControlByName('CTA2Content')->getValue() ?>
+                        <br />
+                        <img src="assets/images/home/icon-arrow.png" alt="Arrow" />
+                    </a>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-sm-6 col-md-5">
+                <div class="work-info-item-box">
+                    <a href="<?php echo $editor->getControlByName('CTA3Link')->getValue() ?>">
+                        <?php
+                            $CTAImage = $editor->getControlByName('CTA3Image')->getFullImage();
+                            if(empty($CTAImage)):
+                        ?>
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(assets/images/home/home-page-imgge3.jpg);" />
+                        <?php else: ?>
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(<?php echo $CTAImage ?>);" />
+                        <?php endif; ?>
+                    </a>
+                    <a href="<?php echo $editor->getControlByName('CTA3Link')->getValue() ?>" class="info-box fontWeightOpenSansNormal bg-purple slide-top">
+                        <?php echo $editor->getControlByName('CTA3Content')->getValue() ?>
+                        <br />
+                        <img src="assets/images/home/icon-arrow.png" alt="Arrow" />
+                    </a>
+                </div>
+                <div class="visible-xs"><br /></div>
+            </div>
+            <div class="col-sm-6 col-md-7">
+                <div class="work-info-item-box">
+                    <a href="<?php echo $editor->getControlByName('CTA4Link')->getValue() ?>">
+                        <?php
+                            $CTAImage = $editor->getControlByName('CTA4Image')->getFullImage();
+                            if(empty($CTAImage)):
+                        ?>
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(assets/images/home/home-page-imgge4.jpg);" />
+                        <?php else: ?>
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(<?php echo $CTAImage ?>);" />
+                        <?php endif; ?>
+                    </a>
+                    <a href="<?php echo $editor->getControlByName('CTA4Link')->getValue() ?>" class="info-box fontWeightOpenSansNormal bg-green slide-left">
+                        <?php echo $editor->getControlByName('CTA4Content')->getValue() ?>
+                        <br />
+                        <img src="assets/images/home/icon-arrow.png" alt="Arrow" />
+                    </a>
+                </div>
+            </div>
+        </div>
+        <br /><br />
+        <?php
+            $viewMoreLink = $editor->getControlByName('ViewMoreLink');
+            if(!empty($viewMoreLink->getLinkCaption())):
+        ?>
+            <?php if($viewMoreLink->isURL()): ?>
+                <a href="<?php echo $viewMoreLink->getURL() ?>" target="<?php echo $viewMoreLink->getTarget() ?>">
+                    <img src="assets/images/home/view-more-box-back.png" alt="<?php echo $viewMoreLink->getLinkCaption() ?>" class="img-responsive hidden-xs" style="width: 100%;"  />
+                    <img src="assets/images/home/view-more-box-bac-xs.png" alt="<?php echo $viewMoreLink->getLinkCaption() ?>" class="img-responsive visible-xs" style="width: 100%;"  />
+                </a>
+            <?php elseif($viewMoreLink->isAnchor()): ?>
+                <a href="#<?php echo $viewMoreLink->getAnchor() ?>" data-cms-anchor="true">
+                    <img src="assets/images/home/view-more-box-back.png" alt="<?php echo $viewMoreLink->getLinkCaption() ?>" class="img-responsive hidden-xs" style="width: 100%;"  />
+                    <img src="assets/images/home/view-more-box-bac-xs.png" alt="<?php echo $viewMoreLink->getLinkCaption() ?>" class="img-responsive visible-xs" style="width: 100%;"  />
+                </a>
+            <?php elseif($viewMoreLink->isModal()): ?>
+                <a href="#<?php echo $viewMoreLink->getModal() ?>" data-toggle="modal">
+                    <img src="assets/images/home/view-more-box-back.png" alt="<?php echo $viewMoreLink->getLinkCaption() ?>" class="img-responsive hidden-xs" style="width: 100%;"  />
+                    <img src="assets/images/home/view-more-box-bac-xs.png" alt="<?php echo $viewMoreLink->getLinkCaption() ?>" class="img-responsive visible-xs" style="width: 100%;"  />
+                </a>
+            <?php endif; ?>
+        <?php endif; ?>
+    </div>
+</section>
+<?php }
+
+function HomeBlock4_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){
+?>
+<section
+        class="grow-your-baby-section"
+        id="<?php echo $editor->getId() ?>"
+        data-anchor="Info Block"
+        data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="container">
+        <div class="heading fontWeightOpenSansSemiBold">
+            <?php echo $editor->getControlByName('Header')->getValue() ?>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-sm-2">
+                <div class="grow-baby-item-box">
+                    <img src="<?php echo (empty($editor->getControlByName('Icon1Image')->getFullImage()) ?  "assets/images/home/right-formula-img1.png" : $editor->getControlByName('Icon1Image')->getFullImage()) ?>" alt="Image" class="img-responsive" style="margin: 0 auto;" />
+                    <div class="title fontWeightOpenSansBold">
+                        <?php echo $editor->getControlByName('Icon1Content')->getValue() ?>
+                    </div>
+                </div>
+                <div class="visible-xs"><br /><br /></div>
+            </div>
+            <div class="col-sm-2">
+                <div class="grow-baby-item-box">
+                    <img src="<?php echo (empty($editor->getControlByName('Icon2Image')->getFullImage()) ?  "assets/images/home/right-formula-img2.png" : $editor->getControlByName('Icon2Image')->getFullImage()) ?>" alt="Image" class="img-responsive" style="margin: 0 auto;" />
+                    <div class="title fontWeightOpenSansBold">
+                        <?php echo $editor->getControlByName('Icon2Content')->getValue() ?>
+                    </div>
+                </div>
+                <div class="visible-xs"><br /><br /></div>
+            </div>
+            <div class="col-sm-2">
+                <div class="grow-baby-item-box">
+                    <img src="<?php echo (empty($editor->getControlByName('Icon3Image')->getFullImage()) ?  "assets/images/home/right-formula-img3.png" : $editor->getControlByName('Icon3Image')->getFullImage()) ?>" alt="Image" class="img-responsive" style="margin: 0 auto;" />
+                    <div class="title fontWeightOpenSansBold">
+                        <?php echo $editor->getControlByName('Icon3Content')->getValue() ?>
+                    </div>
+                </div>
+                <div class="visible-xs"><br /><br /></div>
+            </div>
+            <div class="col-sm-2">
+                <div class="grow-baby-item-box">
+                    <img src="<?php echo (empty($editor->getControlByName('Icon4Image')->getFullImage()) ?  "assets/images/home/right-formula-img4.png" : $editor->getControlByName('Icon4Image')->getFullImage()) ?>" alt="Image" class="img-responsive" style="margin: 0 auto;" />
+                    <div class="title fontWeightOpenSansBold">
+                        <?php echo $editor->getControlByName('Icon4Content')->getValue() ?>
+                    </div>
+                </div>
+                <div class="visible-xs"><br /><br /></div>
+            </div>
+            <div class="col-sm-2">
+                <div class="grow-baby-item-box">
+                    <img src="<?php echo (empty($editor->getControlByName('Icon5Image')->getFullImage()) ?  "assets/images/home/right-formula-img5.png" : $editor->getControlByName('Icon5Image')->getFullImage()) ?>" alt="Image" class="img-responsive" style="margin: 0 auto;" />
+                    <div class="title fontWeightOpenSansBold">
+                        <?php echo $editor->getControlByName('Icon5Content')->getValue() ?>
+                    </div>
+                </div>
+                <div class="visible-xs"><br /><br /></div>
+            </div>
+        </div>
+        <br />
+        <div class="note-container fontWeightOpenSansNormal" style="background-image: url(assets/images/home/note-box-bg.png);">
+            <?php echo $editor->getControlByName('BottomContent')->getValue() ?>
+        </div>
+        <img src="assets/images/home/home-baby-img.png" alt="Bady Image" class="img-responsive baby-image" />
+    </div>
+</section>
+<?php }
+
+function HomeBlock5_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<section
+        class="get-started-section"
+        id="<?php echo $editor->getId() ?>"
+        data-anchor="Content Block"
+        data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="container">
+        <div class="heading fontWeightOpenSansBold">
+            <?php echo $editor->getControlByName("Content")->getValue() ?>
+        </div>
+        <br />
+        <?php
+            $link = $editor->getControlByName("ContactUsLink");
+            if(!empty($link->getLinkCaption())):
+        ?>
+            <?php if($link->isURL()): ?>
+                <a href="<?php echo $link->getURL() ?>" target="<?php echo $link->getTarget() ?>" class="btn hvr-push contact-us-btn fontWeightOpenSansSemiBold"><?php echo $link->getLinkCaption() ?></a>
+            <?php elseif($link->isAnchor()): ?>
+                <a href="#<?php echo $link->getAnchor() ?>" data-cms-anchor="true" class="btn hvr-push contact-us-btn fontWeightOpenSansSemiBold"><?php echo $link->getLinkCaption() ?></a>
+            <?php elseif($link->isModal()): ?>
+                <a href="#<?php echo $link->getModal() ?>" data-toggle="modal" class="btn hvr-push contact-us-btn fontWeightOpenSansSemiBold"><?php echo $link->getLinkCaption() ?></a>
+            <?php endif; ?>
+        <?php endif; ?>
+    </div>
+</section>
+<?php } ?>
+
+<?php function HomeBlock6_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?> 
+<section class="three-column-our-work-section">
+    <div class="container"> 
+        <div class="our-work-demo-container">
+            <ul class="our-work-demo-list-box">
+                <li style="width: 5%;" class="hidden-xs">
+                    <div class="demo-work-item-box">
+                        <img src="assets/images/work/horizontal-bar-img.png" alt="Image" class="img-responsive" />
+                    </div>
+                </li>
+                <li>
+                    <div class="demo-work-item-box">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive setBackground demo-work-image" style="background-image: url(<?php echo (empty($editor->getControlByName('WorkImage1')->getFullImage()) ?  "assets/images/work/work-image1.jpg" : $editor->getControlByName('WorkImage1')->getFullImage()) ?>);" />
+                    </div>
+                </li>
+                <li>
+                    <div class="demo-work-item-box">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive setBackground demo-work-image" style="background-image: url(<?php echo (empty($editor->getControlByName('WorkImage2')->getFullImage()) ?  "assets/images/work/work-image2.jpg" : $editor->getControlByName('WorkImage2')->getFullImage()) ?>);" />
+                    </div>
+                </li>
+                <li>
+                    <div class="demo-work-item-box">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive setBackground demo-work-image" style="background-image: url(<?php echo (empty($editor->getControlByName('WorkImage3')->getFullImage()) ?  "assets/images/work/work-image3.jpg" : $editor->getControlByName('WorkImage3')->getFullImage()) ?>);" />
+                    </div>
+                </li>
+                <li style="width: 20%;">
+                    <div class="demo-work-item-box">
+                        <a href="<?php echo $editor->getControlByName('CheckOurWork')->getValue() ?>">
+                            <img src="assets/images/work/check-out-link-img.jpg" alt="Image" class="img-responsive" />
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+<?php add_action('wp_footer', function(){ ?>
+    <script>
+        $(document).ready(function(){
+            if($(window).width() < 768){
+                $('.our-work-demo-list-box > li').each(function(){
+                   var totalItem = $('.our-work-demo-list-box > li').length;
+                   $('.our-work-demo-list-box > li').css('width', 250);
+                   $('.our-work-demo-list-box').css('width', totalItem * 210);
+                });
+                $(".our-work-demo-list-box" ).wrap( "<div style='width: 100%; overflow: scroll;'></div>" );
+            }         
+        });
+    </script>
+<?php }) ?>
+<?php } ?>
+<!-- End of <section class="three-column-our-work-section"> -->
+
+<?php function HomeBlock7_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<style>
+    .three-column-our-work-section{
+        height: auto;
+        min-height: 250px;
+    }
+    .our-work-demo-list-box > li{
+        width: 33%;
+    }
+    .our-work-demo-list-box{
+        margin-top: -100px;
+    }
+    .demo-work-item-box .demo-work-image{
+        margin-top: 0;
+        cursor: pointer;
+    }
+    .our-work-demo-list-box .hide-block{
+        display: none;
+    }
+    .our-work-demo-list-box .show-block{
+        display: inline-block;
+    }
+    .load-more-our-work-btn{
+        cursor: pointer;
+        font-size: 20px;
+        color: #fff;
+    }
+    .our-work-demo-list-box .slide-image{
+        height: 400px!important;
+    }
+    .our-work-demo-list-box .blue-btn{
+        width: 200px;
+        height: 46px;
+        color: #fff;
+        background-color: #00919e;
+        font-size: 16px;
+        border-color: #00919e;
+        border-radius: 0;
+        margin-top: 12px;
+        padding-top: 12px;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 20px;
+        margin: 0 auto;
+    }
+    .our-work-demo-list-box .blue-btn:hover,
+    .our-work-demo-list-box .blue-btn:active,
+    .our-work-demo-list-box .blue-btn:focus{
+        color: #fff;
+    }
+    .our-work-demo-list-box .item{
+        text-align: center;
+    }
+    @media(max-width: 767px){
+        .our-work-demo-list-box > li{
+            width: 100%;
+        }
+    }
+</style> 
+<section class="three-column-our-work-section">
+    <div class="container"> 
+        <div class="our-work-demo-container">
+            <div class="row">
+                <div class="col-sm-8">
+                    <ul class="our-work-demo-list-box">
+                        <?php
+                            $ourWorkList = $editor->getControlByName("OurWorkList")->getControls();
+                            if(count($ourWorkList) > 0):
+                        ?>
+                            <?php foreach($ourWorkList as $index => $entry): ?>
+                                <li class="<?php if($index > 2): ?>hide-block<?php endif; ?>">
+                                    <div class="demo-work-item-box">
+                                        <img data-toggle="modal" data-target="#workModal" data-target="#work-images-carousel<?php echo $editor->getId() ?>" data-slide-to="<?php echo $index; ?>" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive setBackground demo-work-image" style="background-image: url(<?php echo $entry->getControlByName('Image')->getFullImage(); ?>)" />
+                                    </div>
+                                </li>
+                            <?php endforeach; ?>
+                            <div class="modal fade" id="workModal" tabindex="-1" role="dialog">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content" style="border-radius: 0;">
+                                        <button style="position: absolute; right: 15px; top: 7px; z-index: 50; opacity: 1; color: #fff;" type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                        <div id="work-images-carousel<?php echo $editor->getId(); ?>" class="carousel slide" data-ride="carousel">
+                                            <!-- Wrapper for slides -->
+                                            <div class="carousel-inner" role="listbox">
+                                                <?php foreach($ourWorkList as $index => $entry): ?>
+                                            	   <div class="item <?php if($index == 0): ?>active<?php endif; ?>">
+                                            	       <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive slide-image setBackground" style="background-image: url(<?php echo $entry->getControlByName('Image')->getFullImage(); ?>);" />
+                                                       <a href="<?php echo $entry->getControlByName('LinkURL')->getValue(); ?>" class="btn blue-btn" target="<?php echo $entry->getControlByName('LinkTarget')->getValue(); ?>">
+                                                            <?php echo $entry->getControlByName('LinkCaption')->getValue(); ?>
+                                                       </a>    
+                                            	   </div>
+                                                <?php endforeach;; ?>
+                                        	</div>
+                                        	<!-- Controls -->
+                                            <?php if(count($ourWorkList) > 1): ?>
+                                            	<a class="left carousel-control" href="#work-images-carousel<?php echo $editor->getId() ?>" role="button" data-slide="prev">
+                                            	   <span class="fa fa-angle-left"></span>
+                                            	</a>
+                                            	<a class="right carousel-control" href="#work-images-carousel<?php echo $editor->getId(); ?>" role="button" data-slide="next" style="right: 12px;">
+                                                	<span class="fa fa-angle-right"></span>
+                                            	</a>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php else: ?>
+                            <li>
+                                <div class="demo-work-item-box">
+                                    <img data-toggle="modal" data-target="#workModal1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive setBackground demo-work-image" style="background-image: url(assets/images/work/work-image1.jpg)" />
+                                </div>
+                                <div class="modal fade" id="workModal1" tabindex="-1" role="dialog">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content" style="border-radius: 0;">
+                                            <button style="position: absolute; right: 15px; top: 7px; z-index: 50; opacity: 1; color: #fff;" type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                            <div id="work-images-carousel" class="carousel slide" data-ride="carousel">
+                                                <!-- Wrapper for slides -->
+                                                <div class="carousel-inner" role="listbox">
+                                            	   <div class="item active">
+                                            	       <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive slide-image setBackground" style="background-image: url(assets/images/work/work-image1.jpg);" />
+                                                       <a href="#" class="btn blue-btn">Button Text</a>    
+                                            	   </div>
+                                            	   <div class="item">
+                                            			<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive slide-image setBackground" style="background-image: url(assets/images/work/work-image2.jpg);" />
+                                                        <a href="#" class="btn blue-btn">Button Text</a>
+                                            	   </div>
+                                                   <div class="item">
+                                            			<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive slide-image setBackground" style="background-image: url(assets/images/work/work-image3.jpg);" />
+                                                        <a href="#" class="btn blue-btn">Button Text</a>
+                                            	   </div>
+                                            	</div>
+                                            	<!-- Controls -->
+                                            	<a class="left carousel-control" href="#work-images-carousel" role="button" data-slide="prev">
+                                            	   <span class="fa fa-angle-left"></span>
+                                            	</a>
+                                            	<a class="right carousel-control" href="#work-images-carousel" role="button" data-slide="next" style="right: 12px;">
+                                                	<span class="fa fa-angle-right"></span>
+                                            	</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="demo-work-item-box">
+                                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive setBackground demo-work-image" style="background-image: url(assets/images/work/work-image2.jpg);" />
+                                </div>
+                            </li>
+                            <li>
+                                <div class="demo-work-item-box">
+                                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive setBackground demo-work-image" style="background-image: url(assets/images/work/work-image3.jpg);" />
+                                </div>
+                            </li>
+                            <li class="hide-block">
+                                <div class="demo-work-item-box">
+                                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive setBackground demo-work-image" style="background-image: url(assets/images/work/work-image2.jpg);" />
+                                </div>
+                            </li>
+                            <li class="hide-block">
+                                <div class="demo-work-item-box">
+                                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive setBackground demo-work-image" style="background-image: url(assets/images/work/work-image1.jpg);" />
+                                </div>
+                            </li>
+                            <li class="hide-block">
+                                <div class="demo-work-item-box">
+                                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Image" class="img-responsive setBackground demo-work-image" style="background-image: url(assets/images/work/work-image3.jpg);" />
+                                </div>
+                            </li>
+                        <?php endif; ?>
+                    </ul>
+                    <?php if(count($ourWorkList) > 3): ?>
+                        <div class="text-center">
+                            <span class="load-more-our-work-btn" onclick="$('.our-work-demo-list-box > li').removeClass('hide-block'); $('.our-work-demo-list-box > li').addClass('show-block'); $(this).hide();">
+                                <span class="fa fa-arrow-down"></span>
+                            </span>
+                        </div>
+                    <?php endif; ?>    
+                </div>
+                <div class="col-sm-4">
+                    <div class="demo-work-item-box">
+                        <div style="display: inline-block; border-bottom: dotted 2px #fff; width: 50px;"></div>
+                        <a href="<?php echo $editor->getControlByName('CheckOurWork')->getValue() ?>" target="_self" class="btn" style="background: none; color: #fff; border: solid 1px #fff;">
+                            Check Out Our Work 
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<?php add_action('wp_footer', function(){ ?>
+    <script>
+        $(document).ready(function(){
+            if($(window).width() < 768){
+                /*$('.our-work-demo-list-box > li').each(function(){
+                   var totalItem = $('.our-work-demo-list-box > li').length;
+                   $('.our-work-demo-list-box > li').css('width', 250);
+                   $('.our-work-demo-list-box').css('width', totalItem * 210);
+                });
+                $(".our-work-demo-list-box" ).wrap( "<div style='width: 100%; overflow: scroll;'></div>" );
+            */
+            }         
+        });
+    </script>
+<?php }) ?>
+<?php } ?>
+<!-- End of <section class="three-column-our-work-section"> -->
+
+<?php function HomeBlock8_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+    <section class="home-content-block-section">
+        <div class="container">
+            <div class="row">
+                <?php
+                    $blockContentList = $editor->getControlByName("blockContentList")->getControls();
+                    if(count($blockContentList) > 0):
+                ?>
+                    <?php foreach($blockContentList as $index => $entry): ?>
+                        <div class="col-sm-4">
+                            <div class="content-item-box">
+                                <h3>
+                                    <?php echo $entry->getControlByName('Header')->getValue(); ?>
+                                </h3>
+                                <?php echo $entry->getControlByName('Content')->getValue(); ?>
+                                <a href="<?php echo $entry->getControlByName('LinkURL')->getValue(); ?>" target="<?php echo $entry->getControlByName('LinkTarget')->getValue(); ?>" class="btn hvr-push site-btn1 fontWeightOpenSansSemiBold">
+                                    <?php echo $entry->getControlByName('LinkCaption')->getValue(); ?>
+                                </a>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <div class="col-sm-4">
+                        <div class="content-item-box">
+                            <h3>
+                                Proximity Systems: UV-CLEAN
+                            </h3>
+                            <p>
+                                A medical cabinet manufacturer branching into a new industry needs an all-encompassing branding campaign for their ultraviolet disinfection technology.
+                            </p>
+                            <a href="#" class="btn hvr-push site-btn1 fontWeightOpenSansSemiBold">Button Text</a>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="content-item-box">
+                            <h3>
+                                Belvoir Real Estate Group
+                            </h3>
+                            <p>
+                                Expanding CRE firm looks for coordinated marketing efforts to increase brand awareness and market share in the Houston commercial real estate sector.
+                            </p>
+                            <a href="#" class="btn hvr-push site-btn1 fontWeightOpenSansSemiBold">Button Text</a>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="content-item-box">
+                            <h3>
+                                Lane Property Tax Advocates
+                            </h3>
+                            <p>
+                                Property tax protest company seeks campaign to highlight advantages clients gain from engaging them.
+                            </p>
+                            <a href="#" class="btn hvr-push site-btn1 fontWeightOpenSansSemiBold">Button Text</a>
+                        </div>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
+    <!-- End of <section class="home-content-block-section"> -->
+    <?php add_action('wp_footer', function(){ ?>
+        <script>
+            $(document).ready(function(){
+                var maxHeight = 0;
+                $(".home-content-block-section .content-item-box").each(function(){
+                   if ($(this).height() > maxHeight) { maxHeight = $(this).height(); }
+                });
+                $(".home-content-block-section .content-item-box").height(maxHeight + 70);         
+            });
+        </script>
+    <?php }) ?>
+<?php } ?>    

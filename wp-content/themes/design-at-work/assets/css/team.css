@@ -1,0 +1,225 @@
+/*Team CSSs*/
+.team-hero-section{
+    width: 100%;
+}
+.team-hero-section-back{
+    height: 374px;
+}
+.team-hero-section-content-wrapper{
+    width: 100%;
+    height: 374px;
+    position: relative;
+}
+.team-hero-content-box{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16%;
+    text-align: center;
+}
+.team-hero-content-box .heading{
+    font-size: 70px;
+    color: #fff;
+}
+
+.our-team-list-section{
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 30px;
+}
+.our-team-list-section .content{
+    font-size: 16px;
+    color: #3f2b56;
+    line-height: 1.5em;
+}
+.team-member-list-box{
+    margin: 0;
+    padding: 0;
+}
+.team-member-list-box li{
+    display: inline-block;
+    width: 24.5%;
+    vertical-align: top;
+}
+.team-member-item-box{
+    width: auto;
+    margin: 7px;
+    height: 220px;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+.team-member-item-box .member-image-box{
+    height: 220px;
+}
+.team-member-item-box .overlay-box{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: rgba(220, 208, 135, 0.40);
+    -webkit-transition: background-color 0.5s ease;
+    -moz-transition: background-color 0.5s ease;
+    -o-transition: background-color 0.5s ease;
+    transition: background-color 0.5s ease;
+}
+.team-member-item-box:hover .overlay-box{
+    background-color: transparent;
+}
+.team-member-item-box .member-name{
+    font-size: 18px;
+    color: #fff;
+    padding: 8px 10px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    text-align: center;
+    bottom: -100px;
+    background-color: rgba(0, 145, 158, 0.92);
+    transition: all 0.4s ease;
+}
+.team-member-item-box:hover .member-name{
+    display: block;
+    bottom: 0;
+}
+
+.lets-connect-section{
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 70px;
+}
+.lets-connect-section .heading{
+    font-size: 30px;
+    color: #50456d;
+    text-transform: uppercase;
+}
+.lets-connect-section .heading span{
+    color: #00929f;
+}
+.lets-connect-section .contact-us-btn{
+    width: 180px;
+    height: 45px;
+    background-color: #fff;
+    border-color: #00919e;
+    padding-top: 12px;
+    border-radius: 0;
+    color: #00919e;
+    font-size: 14px;
+}
+.lets-connect-section .contact-us-btn:hover,
+.lets-connect-section .contact-us-btn:active,
+.lets-connect-section .contact-us-btn:focus{
+    color: #00919e;
+}
+
+.member-details-container{
+    max-width: 970px;
+    margin: 0 auto;
+    padding: 25px 40px 40px 35px;
+    background-color: #00929f;
+}
+.member-details-container .member-image-box{
+    background-color: #fff;
+    padding: 3px;
+    margin-top: -55px;
+}
+.member-details-container .member-image-box .member-image{
+    height: 260px;
+}
+.member-details-container .member-social-list-box{
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    margin-top: 10px;
+}
+.member-details-container .member-social-list-box li{
+    display: inline-block;
+    padding-right: 3px;
+    padding-left: 3px;
+}
+.member-details-container .name{
+    font-size: 24px;
+    color: #dcd087;
+}
+.member-details-container .degination{
+    font-size: 14px;
+    color: #fff;
+}
+.member-details-container .details{
+    font-size: 14px;
+    color: #fff;
+    line-height: 1.5em;
+}
+.member-nav-control-box{
+    margin: 0;
+    padding: 0;
+}
+.member-nav-control-box li{
+    display: inline-block;
+    padding-left: 20px;
+    font-size: 14px;
+    color: #fff;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+.member-nav-control-box li .member-control{
+    display: inline-block;
+    cursor: pointer;
+}
+
+
+
+
+
+@media(max-width: 767px){
+    .team-hero-section-back{
+        height: auto;
+    }
+    .team-hero-section-content-wrapper{
+        height: auto;
+    }
+    .team-hero-content-box .heading{
+        font-size: 31px;
+    }
+    .team-hero-content-box{
+        position: static;
+        padding-top: 90px;
+        padding-bottom: 50px;
+    } 
+    .lets-connect-section{
+        padding-top: 19px;
+    }
+    
+    .team-member-list-box li{
+        width: 49%;
+    }  
+    .team-member-item-box{
+        height: 150px;
+    }
+    .team-member-item-box .member-name{
+        font-size: 14px;
+    }
+    
+    .lets-connect-section .heading{
+        font-size: 23px;
+    }
+    .lets-connect-section{
+        padding-top: 47px;
+        padding-bottom: 55px;
+    } 
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    .team-member-item-box{
+        height: 150px;
+    }
+    .team-member-item-box .member-name{
+        font-size: 16px;
+    }
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

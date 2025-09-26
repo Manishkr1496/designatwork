@@ -1,0 +1,22 @@
+<form class="form" method="post" onsubmit="return false">
+    <div class="form-group">
+        <label class="control-label">Image:</label>
+        <?php echo $this->getControlByName("Image")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">Link Url: <span class="label label-default"><small>Must start with http:// | https://</small></span></label>
+        <?php echo $this->getControlByName("LinkUrl")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">Overlay Content:</label>
+        <?php echo $this->getControlByName("Content")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">Overlay Color:</label>
+        <?php echo $this->getControlByName("OverlayColor")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">Overlay Position:</label>
+        <?php echo $this->getControlByName("OverlayPosition")->render() ?>
+    </div>
+</form>

@@ -1,0 +1,77 @@
+/*Page CSSs*/
+.page-details-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 100px;
+}
+.page-detials-container{
+    font-size: 16px;
+    color: #333;
+    line-height: 1.5em;
+}
+.four-hundred-four-page{
+    padding-top: 150px;
+}
+.blog-item-box .blog-image{
+    height: 297px;
+}
+.blog-item-box .title{
+    font-size: 30px;
+    color: #3f2b56;
+    line-height: 1.1em;
+}
+.blog-item-box .desc{
+    font-size: 14px;
+    color: #3f2b56;
+    padding-top: 10px;
+    padding-bottom: 25px;
+}
+.read-more-link{
+    font-size: 14px;
+    color: #00929f;
+    text-transform: uppercase;
+}
+.read-more-link:hover,
+.read-more-link:active,
+.read-more-link:focus{
+    color: #00929f;
+}
+
+
+@media(max-width: 767px){
+    .page-details-section{
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+    .four-hundred-four-page{
+        padding-top: 10px;
+    }
+    .blog-item-box .blog-image{
+        height: 170px;
+    }
+    .blog-item-box .title{
+        font-size: 18px;
+        display: inline-block;
+        padding-top: 15px;
+    }
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    .four-hundred-four-page{
+        padding-top: 10px;
+    }
+    .blog-item-box .blog-image{
+        height: 170px;
+    }
+    .blog-item-box .title{
+        font-size: 18px;
+        display: inline-block;
+        padding-top: 15px;
+    }
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

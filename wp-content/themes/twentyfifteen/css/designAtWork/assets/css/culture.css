@@ -1,0 +1,183 @@
+/*Culture Page CSSs*/
+.culture-hero-section{
+    width: 100%;    
+}
+.culture-hero-section-back{
+    height: 371px;
+}
+.culture-hero-section-content-wrapper{
+    width: 100%;
+    height: 371px;
+    position: relative;
+}
+.culture-hero-content-box{
+    width: 100%;
+    position: absolute;
+    bottom: 17%;
+    text-align: center;
+}
+.culture-hero-content-box .heading{
+    font-size: 21px;
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1em;
+}
+.culture-hero-content-box .sub-heading{
+    font-size: 80px;
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1em;
+}
+
+.content-and-image-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 30px;
+}
+.content-and-image-section .content{
+    font-size: 16px;
+    color: #3f2b56;
+    line-height: 1.6em;
+}
+
+.win-it-value-section{
+    width: 100%;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+.win-it-value-section .heading{
+    font-size: 14px;
+    color: #3f2b56;
+    letter-spacing: 5px;
+}
+.our-culture-list-box{
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+.our-culture-list-box li{
+    display: inline-block;
+    width: 16.2%;
+    vertical-align: middle;
+}
+.our-culture-item-box{
+    margin: 7px;
+}
+
+.single-column-content-section{
+    width: 100%;
+    padding-top: 10px;
+    padding-bottom: 100px;
+}
+.single-column-content-section .content{
+    font-size: 16px;
+    color: #3f2b56;
+    line-height: 1.5em;
+}
+
+.culture-book-section{
+    width: 100%;
+    padding-top: 40px;
+    background-color: #dcd087;
+}
+.culture-book-content-wrapper{
+    width: 100%;
+    height: 180px;
+    position: relative;
+}
+.flip-and-footer-text-box{
+    max-width: 407px; 
+    padding-left: 70px;
+}
+.culture-book-image{
+    position: absolute;
+    left: 0;
+    bottom: 0px;
+}
+.culture-book-section .heading{
+    font-size: 39px;
+    color: #3f2b56;
+    padding-bottom: 5px;
+}
+
+.flip-through-design-box{
+    height: 40px;
+    padding: 12px 10px 5px 15px;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    color: #fff;
+    font-size: 12px;
+}
+.culture-book-section .footer-text{
+    font-size: 14px;
+    color: #3f2b56;
+    padding-left: 15px;
+}
+
+
+
+
+
+
+@media(max-width: 767px){
+    .culture-hero-section-back{
+        height: auto;
+    }
+    .culture-hero-section-content-wrapper{
+        height: auto;
+    }
+    .culture-hero-content-box{
+        width: 100%;
+        position: static;
+        padding-top: 70px;
+        padding-bottom: 30px;
+    }
+    .culture-hero-content-box .heading{
+        font-size: 15px;
+    }
+    .culture-hero-content-box .sub-heading{
+        font-size: 40px;
+    }    
+    .our-culture-list-box li{
+        width: 32%;
+    }
+    .win-it-value-section .heading{
+        letter-spacing: 4px;
+    }
+    .single-column-content-section{
+        padding-bottom: 50px;
+    }
+    .culture-book-section{
+        height: auto;
+        padding-bottom: 20px;
+    }
+    .culture-book-section .heading{
+        font-size: 22px;
+    }
+    .flip-and-footer-text-box{
+        padding-left: 0;
+    }    
+    .flip-through-design-box{
+        font-size: 10px;
+        padding-top: 14px;
+    }
+    
+    
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    .culture-book-section .heading{
+        font-size: 36px;
+    }   
+    .culture-book-image{
+        width: 400px;
+    }
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

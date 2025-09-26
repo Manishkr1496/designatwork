@@ -1,0 +1,600 @@
+/*Landing Blocks CSSs*/
+.landing-block1-section{
+    width: 100%;
+}
+.landing-block1-section-back{
+    background: #3F2B56; 
+    padding-top: 150px;
+}
+.block1-hero-content-wrapper{
+    width: 100%;
+    min-height: 330px;
+    position: relative;
+}
+.landing-block1-section-back h1{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: bold;
+    line-height: 1em;
+    font-size: 62.0198px;
+    letter-spacing: -1.32px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+}
+.landing-block1-section-back h2{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1em;
+    font-size: 40px;
+    letter-spacing: -1.32px;
+    text-transform: uppercase;
+    color: #00929F;
+    margin-top: 0;
+}
+.landing-block1-section-back .hero-right-image{
+    position: absolute;
+    right: -60px;
+    bottom: -30px;
+}
+.landing-block1-section-back .book-15-min-chat-btn{
+    font-family: "Open Sans";
+    line-height: 29px;
+    font-size: 21.6165px;
+    color: #FFFFFF;
+    background: #4298B5;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    width: 339px;
+    height: 75px;
+    padding-top: 20px;
+    font-weight: 600;
+    margin-top: 15px;
+    border-radius: 0;
+}
+.landing-block1-section-back .book-15-min-chat-btn:hover,
+.landing-block1-section-back .book-15-min-chat-btn:active,
+.landing-block1-section-back .book-15-min-chat-btn:focus{
+    color: #FFFFFF;
+}
+
+.landing-block2-section{
+    width: 100%;
+    padding-top: 162px;
+    padding-bottom: 162px;
+}
+.landing-block2-section .left-block-content p{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: bold;
+    font-size: 40px;
+    line-height: 52px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+}
+.landing-block2-section .left-block-content p span,
+.landing-block2-section .left-block-content p a{
+    text-decoration: underline;
+}
+.landing-block2-section .right-block-content p{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 30px;
+    color: #EBE9EE;
+    margin-bottom: 10px;
+}
+
+.landing-block3-section{
+    width: 100%;
+    padding-top: 100px;
+    padding-bottom: 70px;
+}
+.landing-block3-section h2{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: bold;
+    font-size: 40px;
+    line-height: 52px;
+    text-align: center;
+    text-transform: uppercase;
+}
+.landing-block3-section .block-content-list{
+    margin: 0;
+    padding: 0;
+}
+.landing-block3-section .block-content-list li{
+    display: inline-block;
+    vertical-align: top;
+    width: 32.5%;
+}
+.landing-block3-section .block-content-item-box{
+    margin: 7px;
+    padding: 10px;
+}
+.landing-block3-section .block-content-item-box .title{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: bold;
+    font-size: 24px;
+    line-height: 30px;
+    text-align: center;
+    letter-spacing: 0.133333px;
+    text-transform: uppercase;
+    color: #512D6D;
+    margin: 10px 0;
+}
+.landing-block3-section .block-content-item-box .title a{
+    color: #512D6D;
+}
+.landing-block3-section .block-content-item-box .title a:hover,
+.landing-block3-section .block-content-item-box .title a:active,
+.landing-block3-section .block-content-item-box .title a:focus{
+    color: #512D6D;
+}
+.landing-block3-section .block-content-item-box .desc{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 24px;
+    text-align: center;
+    color: #666666;
+}
+
+.landing-block4-section{
+    width: 100%;
+}
+.landing-block4-section-back{
+    max-width: 1900px;
+    margin: 0 auto;
+    min-height: 841px;
+    position: relative;
+}
+.landing-block4-section .landing-block4-right-image{
+    position: absolute;
+    right: 25px;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+}
+.landing-block4-section .left-content-block{
+    max-width: 657px;
+    min-height: 563px;
+    background-color: #fff;
+    padding: 40px;
+    margin-top: 141px;
+    position: relative;
+    z-index: 150;
+}
+.landing-block4-section .left-content-block .title{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: bold;
+    font-size: 40px;
+    line-height: 52px;
+    text-align: center;
+    text-transform: uppercase;
+    color: #512D6D;
+}
+.landing-block4-section .left-content-block .desc{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 26px;
+    text-align: center;
+    color: #666666;
+    padding-top: 12px;
+}
+.landing-block4-section .left-content-block .book-15-min-chat-btn{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+    text-align: center;
+    text-transform: lowercase;
+    color: #FFFFFF;
+    width: 270px;
+    height: 64px;
+    background: #4298B5;
+    padding-top: 18px;
+    margin: 0 auto;
+    border-radius: 0;
+}
+.landing-block4-section .left-content-block .book-15-min-chat-btn:hover,
+.landing-block4-section .left-content-block .book-15-min-chat-btn:active,
+.landing-block4-section .left-content-block .book-15-min-chat-btn:focus{
+    color: #FFFFFF;
+}
+
+.landing-block5-section{
+    width: 100%;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+.landing-block5-section h2{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: bold;
+    font-size: 40px;
+    line-height: 64px;
+    text-align: center;
+    text-transform: uppercase;
+    color: #512D6D;
+}
+.landing-block5-section p{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 30px;
+    text-align: center;
+    color: #666666;
+}
+.landing-block5-section .logo-list-box{
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+.landing-block5-section .logo-list-box li{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    vertical-align: middle;
+    /*width: 19.5%;*/
+    margin: 15px;
+    
+}
+.landing-block5-section .logo-list-box .logo-image-box{
+    margin: 7px;
+}
+.landing-block5-section .logo-list-box .logo-image-box img{
+    margin: 0 auto;
+}
+
+.landing-block6-section{
+    width: 100%;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+.landing-block6-section .heading{
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 40px;
+    line-height: 64px;
+    text-align: center;
+    text-transform: uppercase;
+    color: #FFFFFF;
+}
+.landing-block6-section .top-desc{
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 30px;
+    text-align: center;
+    color: #FFFFFF;
+}
+.landing-block6-section .linkedin-item-box{
+    width: 100%;
+    padding: 20px;
+    min-height: 290px;
+    background: #FFFFFF;
+    border-radius: 6px;
+}
+.landing-block6-section .linkedin-item-box .media{
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+.landing-block6-section .linkedin-item-box .media-body{
+    padding-left: 10px;
+    padding-top: 5px;
+}
+.landing-block6-section .linkedin-item-box h4{
+    font-family: "Open Sans";
+    /*font-family: "Times";*/
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 24px;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+}
+.landing-block6-section .linkedin-item-box h5{
+    font-family: "Open Sans";
+    /*font-family: "Times";*/
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000000;
+    mix-blend-mode: normal;
+    opacity: 0.4;
+    margin: 0;
+    padding: 0;
+}
+.landing-block6-section .linkedin-item-box p{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 24px;
+    color: #666666;
+}
+
+.landing-block7-section{
+    width: 100%;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+.landing-block7-section .heading{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: bold;
+    font-size: 40px;
+    line-height: 64px;
+    color: #512D6D;
+    margin: 0;
+    padding: 0;
+}
+.landing-block7-section .load-more-link{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 26px;
+    text-align: right;
+    color: #512D6D;
+    mix-blend-mode: normal;
+    opacity: 0.5;
+    display: inline-block;
+    margin-top: 12px;
+    cursor: pointer;
+}
+.landing-block7-section .load-more-link:hover,
+.landing-block7-section .load-more-link:active,
+.landing-block7-section .load-more-link:focus{
+    color: #512D6D;
+    text-decoration: none;
+    opacity: 100;
+}
+.landing-block7-section .horizontal-line{
+    width: 100%;
+    mix-blend-mode: normal;
+    opacity: 0.1;
+    border: 1px solid #000000;
+}
+.landing-block7-section .service-item-box{
+       
+}
+.landing-block7-section .service-item-box .title a{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: bold;
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: 0.133333px;
+    text-transform: uppercase;
+    color: #512D6D;
+    display: inline-block;
+    padding-bottom: 7px;
+}
+.landing-block7-section .service-item-box .title a:hover,
+.landing-block7-section .service-item-box .title a:active,
+.landing-block7-section .service-item-box .title a:focus{
+    color: #512D6D;
+}
+.landing-block7-section .service-item-box .desc{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 26px;
+    color: #666666;
+}
+.landing-block7-section .book-15-min-chat-btn{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
+    text-transform: lowercase;
+    color: #FFFFFF;
+    width: 220px;
+    height: 54px;
+    background: #3F2B56;
+    padding-top: 15px;
+    border-radius: 0;
+}
+.landing-block7-section .book-15-min-chat-btn:hover,
+.landing-block7-section .book-15-min-chat-btn:active,
+.landing-block7-section .book-15-min-chat-btn:focus{
+    color: #FFFFFF;
+}
+.landing-block7-section .learn-more-about-us-btn{
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
+    color: #FFFFFF;
+    width: 220px;
+    height: 54px;
+    background: #4298B5;
+    padding-top: 15px;
+    border-radius: 0;
+}
+.landing-block7-section .learn-more-about-us-btn:hover,
+.landing-block7-section .learn-more-about-us-btn:active,
+.landing-block7-section .learn-more-about-us-btn:focus{
+    color: #FFFFFF;
+}
+.landing-block7-section .social-list-box{
+    text-align: right;
+    margin: 0;
+    padding: 0;
+    margin-top: 15px;
+}
+.landing-block7-section .social-list-box li{
+    display: inline-block;
+    padding-left: 10px;
+    vertical-align: middle;
+}
+.landing-block7-section .social-list-box li .title{
+    font-family: "Open Sans";
+    /*font-family: "Times";*/
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 26px;
+    text-align: right;
+    color: #000000;
+    mix-blend-mode: normal;
+    opacity: 0.5;
+}
+.landing-block7-section .social-list-box li a{
+    font-family: FontAwesome;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 24px;
+    line-height: 21px;
+    color: rgba(96, 96, 96, 0.5);
+}
+.landing-block7-section .social-list-box li a:hover,
+.landing-block7-section .social-list-box li a:active,
+.landing-block7-section .social-list-box li a:focus{
+    /*color: rgba(63, 43, 86, 1);*/
+    color: #3F2B56!important;
+}
+
+@media(max-width: 767px){
+    .landing-block1-section-back h1 {
+        font-size: 32px;
+    }
+    .landing-block1-section-back h2{
+        font-size: 18px;
+    }
+    .landing-block1-section-back .book-15-min-chat-btn{
+        position: static;
+        margin-top: 15px;
+        width: 100%;
+    }  
+    .landing-block1-section-back .hero-right-image{
+        display: none;
+    }
+    .block1-hero-content-wrapper{
+        padding-bottom: 60px;
+        min-height: inherit;
+    }
+    .landing-block2-section{
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+    .landing-block2-section .left-block-content p{
+        font-size: 24px;
+        line-height: 34px;
+    }
+    .landing-block3-section .block-content-list li{
+        width: 100%;
+    }
+    .landing-block3-section{
+        padding-top: 50px;
+        padding-bottom: 30px;
+    }
+    .landing-block3-section h2{
+        font-size: 28px;
+        line-height: 43px;
+    }
+    .landing-block4-section .landing-block4-right-image{
+        display: none;
+    }
+    .landing-block4-section .left-content-block .title{
+        font-size: 24px;
+        line-height: 35px;
+    }
+    .landing-block4-section .left-content-block{
+        padding: 40px 15px;
+        min-height: inherit;
+        margin-top: 0;
+    }
+    .landing-block4-section-back{
+        min-height: inherit;
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+    .landing-block4-section .left-content-block .book-15-min-chat-btn{
+        width: 100%;
+    }
+    .landing-block5-section{
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+    .landing-block5-section h2{
+        font-size: 28px;
+        line-height: 39px;
+    }
+    .landing-block5-section .logo-list-box{
+        text-align: center;
+        display: block;
+    }
+    .landing-block5-section .logo-list-box li{
+        display: inline-block;
+        width: 37.5%;
+    }
+    .landing-block6-section{
+        padding-top: 40px;
+        padding-bottom: 50px;
+    }
+    .landing-block6-section .heading{
+        font-size: 31px;
+        line-height: 42px;
+    }
+    .landing-block7-section{
+        padding-top: 40px;
+        padding-bottom: 50px;
+    }
+    .landing-block7-section .heading{
+        font-size: 28px;
+        line-height: 35px;
+    }
+    .landing-block7-section .book-15-min-chat-btn{
+        margin-bottom: 15px;
+    }
+    .landing-block7-section .social-list-box{
+        text-align: left;
+    }
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    .landing-block1-section-back h1 {
+        font-size: 38px;
+    }
+    .landing-block1-section-back h2{
+        font-size: 23px;
+    }
+    .landing-block1-section-back .book-15-min-chat-btn{
+        position: static;
+        margin-top: 15px;
+    }
+    .landing-block1-section-back .hero-right-image{
+        display: none;
+    }
+    .landing-block2-section .left-block-content p{
+        font-size: 30px;
+        line-height: 44px;
+    }
+    .landing-block3-section .block-content-list li{
+        width: 49.5%;
+    }
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}

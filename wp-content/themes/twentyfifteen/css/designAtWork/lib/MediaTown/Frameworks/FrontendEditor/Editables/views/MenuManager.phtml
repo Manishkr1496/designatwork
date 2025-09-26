@@ -1,0 +1,137 @@
+<form class="form" method="post" onsubmit="return false;">
+    <h3 style="margin-top: 0;"><?php echo $this->getEditButtonCaption(); ?></h3>
+    <hr />
+    <div style="display: none">
+        <?php echo $this->getControlByName("MenuData")->render(); ?>
+    </div>
+    <div class="text-left">
+        <button type="button" class="btn btn-primary btn-fill" onclick="$('#createMenuBox').collapse('toggle');"><i class="fa fa-plus"></i> Add Menu Item</button>
+    </div>
+    <div id="createMenuBox" class="collapse">
+        <div class="well well-sm">
+            <div class="form-group">
+                <label class="control-label">Menu Title:</label>
+                <input class="form-control" name="menuTitle" type="text" required>
+            </div>
+            <div class="form-group">
+                <label class="control-label">Menu Target:</label>
+                <input type="text" class="form-control" name="menuTarget">
+            </div>
+            <div class="form-group">
+                <label class="control-label">Menu Identifier: <small>( Optional and, must not contain any spaces )</small></label>
+                <input type="text" class="form-control" name="menuIdentifier">
+            </div>
+            <button type="button" class="btn btn-success btn-fill btn-sm" onclick="addMenuItem()"><i class="fa fa-check"></i> Add</button>
+            <button type="button" class="btn btn-danger btn-fill btn-sm" onclick="$('#createMenuBox').collapse('toggle')"><i class="fa fa-times"></i> Cancel</button>
+        </div>
+    </div>
+    <br />
+    <?php $pageMenu = json_decode($this->getControlByName("MenuData")->getValue()); ?>
+    <div class="dd" id="headerNestableMenu" style="float: none; width: 100%; margin: auto;">
+        <ol class="dd-list">
+            <?php $id = 0; if(!is_null($pageMenu)): foreach ($pageMenu as $levelOneMenu): ?>
+                <li class="dd-item dd3-item" data-target="<?php echo $levelOneMenu->target ?>" data-title="<?php echo $levelOneMenu->title ?>" data-identifier="<?php echo $levelOneMenu->identifier ?>" data-id="<?php echo $id++ ?>">
+                    <div class="dd-handle dd3-handle">Drag</div><div class="dd3-content"><span><?php echo $levelOneMenu->title ?></span> <div class="pull-right"><a href="javascript:;" onclick="doEditMenuItem(this);"><i class="fa fa-edit"></i></a> <a href="javascript:;" onclick="doDeleteMenuItem(this)"><i class="fa fa-times"></i></a></div> </div>
+                    <?php if(isset($levelOneMenu->children)): ?>
+                        <ol class="dd-list">
+                            <?php foreach($levelOneMenu->children as $levelTwoMenu): ?>
+                                <li class="dd-item dd3-item" data-target="<?php echo $levelTwoMenu->target ?>" data-title="<?php echo $levelTwoMenu->title ?>" data-identifier="<?php echo $levelTwoMenu->identifier ?>" data-id="<?php echo $id++ ?>">
+                                    <div class="dd-handle dd3-handle">Drag</div><div class="dd3-content"><span><?php echo $levelTwoMenu->title ?></span> <div class="pull-right"><a href="javascript:;" onclick="doEditMenuItem(this);"><i class="fa fa-edit"></i></a> <a href="javascript:;" onclick="doDeleteMenuItem(this)"><i class="fa fa-times"></i></a></div> </div>
+                                    <?php if(isset($levelTwoMenu->children)): ?>
+                                        <ol class="dd-list">
+                                            <?php foreach($levelTwoMenu->children as $levelThreeMenu): ?>
+                                                <li class="dd-item dd3-item" data-target="<?php echo $levelThreeMenu->target ?>" data-title="<?php echo $levelThreeMenu->title ?>" data-identifier="<?php echo $levelThreeMenu->identifier ?>" data-id="<?php echo $id++ ?>">
+                                                    <div class="dd-handle dd3-handle">Drag</div><div class="dd3-content"><span><?php echo $levelThreeMenu->title ?></span> <div class="pull-right"><a href="javascript:;" onclick="doEditMenuItem(this);"><i class="fa fa-edit"></i></a> <a href="javascript:;" onclick="doDeleteMenuItem(this)"><i class="fa fa-times"></i></a></div> </div>
+                                                </li>
+                                            <?php endforeach; ?>
+                                        </ol>
+                                    <?php endif; ?>
+                                </li>
+                            <?php endforeach; ?>
+                        </ol>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; endif; ?>
+        </ol>
+    </div>
+</form>
+<script>
+    var menuCounter = 0;
+    var menuId = <?php echo $id ?>;
+    $('#headerNestableMenu').nestable({maxDepth: 3});
+    $('#headerNestableMenu').on('change', function(e){
+        var container = $('#headerNestableMenu').closest('form').find('[name="MenuData"]');
+        $(container).val(JSON.stringify($('#headerNestableMenu').nestable('serialize')));
+    });
+    function addMenuItem(){
+        var menuTarget = $('#createMenuBox [name="menuTarget"]').val();
+        var menuTitle = $('#createMenuBox [name="menuTitle"]').val();
+        var menuIdentifier = $('#createMenuBox [name="menuIdentifier"]').val();
+        menuIdentifier = $.trim(menuIdentifier);
+        if($.trim(menuTitle).length == 0) {
+            alert("You must enter menu title.");
+            return;
+        }else if ($.trim(menuTarget).length == 0) {
+            alert('You must enter custom target.');
+            return;
+        }else if (/^(http:\/\/|https:\/\/|#)/i.test(menuTarget) === false){
+            alert('Custom target must start with http:// | https:// | #');
+            return;
+        }else if(menuIdentifier.length != 0 && /\s/g.test(menuIdentifier)){
+            alert('Menu identifier must not contain any spaces.');
+            return;
+        }
+        $('#headerNestableMenu > ol.dd-list').append(
+            '<li class="dd-item dd3-item" data-target="' + menuTarget + '" data-title="' + menuTitle + '" data-identifier="' + menuIdentifier + '" data-id="' + (menuId++) + '">' +
+            '<div class="dd-handle dd3-handle">Drag</div><div class="dd3-content"><span>' + menuTitle + '</span> <div class="pull-right"><a href="javascript:;" onclick="doEditMenuItem(this);"><i class="fa fa-edit"></i></a> <a href="javascript:;" onclick="doDeleteMenuItem(this)"><i class="fa fa-times"></i></a></div> </div>' +
+            '</li>'
+        );
+        $('#createMenuBox [name="menuTarget"]').val('');
+        $('#createMenuBox [name="menuTitle"]').val('');
+        $('#createMenuBox [name="menuIdentifier"]').val('');
+        $('#createMenuBox').collapse('toggle');
+        var container = $('#headerNestableMenu').closest('form').find('[name="MenuData"]');
+        $(container).val(JSON.stringify($('#headerNestableMenu').nestable('serialize')));
+    }
+    function doDeleteMenuItem(e){
+        if(!confirm('Are you sure to delete this menu item?')) return;
+        $(e).closest('li').remove();
+        var container = $('#headerNestableMenu').closest('form').find('[name="MenuData"]');
+        $(container).val(JSON.stringify($('#headerNestableMenu').nestable('serialize')));
+    }
+    function doEditMenuItem(e){
+        var container = $('#headerNestableMenu').closest('form').find('[name="MenuData"]');
+        var menuEntry = $(e).closest('li')[0];
+        var menuId = $(menuEntry).attr('data-id');
+        var menuTitle = $(menuEntry).attr('data-title');
+        var menuTarget = $(menuEntry).attr('data-target');
+        var menuIdentifier = $(menuEntry).attr('data-identifier');
+        
+        //updating menu titl
+        var newMenuTitle = prompt("Edit menu title:", menuTitle);
+        if(newMenuTitle === null) return;
+        $(menuEntry).attr('data-title', newMenuTitle);
+        $(e).closest('.dd3-content').find('span').html(newMenuTitle);
+        $.data(menuEntry, 'title', newMenuTitle);
+        $('#headerNestableMenu').trigger('change');
+        
+        //updating menu target
+        var newMenuTarget = prompt("Edit menu target:", menuTarget);
+        if(newMenuTarget === null) return;
+        $(menuEntry).attr('data-target', newMenuTarget);
+        $.data(menuEntry, 'target', newMenuTarget);
+        $('#headerNestableMenu').trigger('change');
+        
+        //updating menu identifier
+        var newIdentifier = prompt("Edit menu identifier:", menuIdentifier);
+        if(newIdentifier === null) return;
+        if($.trim(newIdentifier).length > 0 && /\s/g.test(newIdentifier)){
+            alert('Menu identifier must not contain any spaces.');
+            return;
+        }
+        if($.trim(newIdentifier).length > 0)
+            $(menuEntry).attr('data-identifier', newIdentifier);
+        $.data(menuEntry, 'identifier', newIdentifier);
+        $('#headerNestableMenu').trigger('change');
+    }
+</script>

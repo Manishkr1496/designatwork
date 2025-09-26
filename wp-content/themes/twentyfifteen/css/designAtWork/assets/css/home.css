@@ -1,0 +1,331 @@
+/*Home page CSSs*/
+.home-hero-section{
+    width: 100%;
+}
+.home-hero-section-back{
+    height: 1050px;
+}
+.hero-baby-image-box{
+    max-width: 1570px;
+    margin: 0 auto;
+    height: 1050px;
+    background-position: top 200px right 100px;
+    background-repeat: no-repeat;
+}
+.hero-content-box-wrapper{
+    width: 100%;
+    height: 1050px;
+    position: relative;
+}
+.hero-content-box{
+    position: absolute;
+    left: 0;
+    bottom:  55%;
+}
+.grow-your-bady-box{
+    width: 100%;
+    position: absolute;
+    left: 0;
+    bottom:  15%;
+}
+.grow-your-bady-box .heading{
+    font-size: 29.21px;
+    color: #ccbf82;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.go-to-bottom{
+    display: inline-block;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.two-column-content-section{
+    width: 100%;
+    padding-top: 100px;
+    padding-bottom: 50px;
+}
+.two-column-content-section .left-column-content{
+    font-size: 29.21px;
+    color: #3f2b56;
+    line-height: 1.4em;
+}
+.two-column-content-section .right-column-content{
+    font-size: 18.59px;
+    color: #3f2b56;
+    line-height: 1.5em;
+}
+.see-what-can-we-do-btn{
+    width: 200px;
+    height: 46px;
+    color: #00919e;
+    background-color: #fff;
+    font-size: 16px;
+    border-color: #00919e;
+    border-radius: 0;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+.see-what-can-we-do-btn:hover,
+.see-what-can-we-do-btn:active,
+.see-what-can-we-do-btn:focus{
+    color: #00919e;
+    background-color: #fff;
+}
+.home-cta-list-section{
+    width: 100%;
+    padding-top: 25px;
+    padding-bottom: 40px; 
+}
+.home-cta-list-section .container{
+    max-width: 1296px;
+    width: auto;
+    margin: 0 auto;
+}
+.home-cta-list-section .cta-image-box{
+    height: 366px;
+}
+.work-info-item-box{
+    display: block;
+    height: 366px;
+    margin: 7px;
+    position: relative;
+    overflow: hidden;
+}
+.work-info-item-box .bg-green{
+    background-color: rgba(0, 145, 158, 0.95);
+}
+.work-info-item-box .bg-orange{
+    background-color: rgba(180, 83, 64, 0.95);
+}
+.work-info-item-box .bg-purple{
+    background-color: rgba(63, 43, 86, 0.95);
+}
+.work-info-item-box .info-box{
+    position: absolute;
+    padding: 20px;
+    color: #fff;
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.7s ease;
+}
+.work-info-item-box .slide-right{
+    right: -1000px;
+    height: 100%;
+    width: 40%;
+    top: 0;
+}
+.work-info-item-box:hover .slide-right{
+    right: 0;
+}
+.work-info-item-box .slide-left{
+    left: -1000px;
+    height: 100%;
+    width: 40%;
+    top: 0;
+}
+.work-info-item-box:hover .slide-left{
+    left: 0;
+}
+.work-info-item-box .slide-top{
+    top: -1000px;
+    height: 60%;
+    width: 100%;
+    left: 0;
+    right: 0;
+}
+.work-info-item-box:hover .slide-top{
+    top: 0;
+}
+.work-info-item-box .slide-bottom{
+    bottom: -1000px;
+    height: 60%;
+    width: 100%;
+    left: 0;
+    right: 0;
+}
+.work-info-item-box:hover .slide-bottom{
+    bottom: 0;
+}
+
+.get-started-section{
+    width: 100%;
+    padding-top: 70px;
+    padding-bottom: 70px;
+    text-align: center;
+}
+.get-started-section .heading{
+    font-size: 39.84px;
+    color: #50456d;
+}
+.get-started-section .contact-us-btn{
+    width: 200px;
+    height: 45px;
+    background-color: #fff;
+    border-color: #00919e;
+    font-size: 16px;
+    color: #00919e;
+    padding-top: 11px;   
+}
+.get-started-section .contact-us-btn:hover,
+.get-started-section .contact-us-btn:active,
+.get-started-section .contact-us-btn:focus{
+    color: #00919e;
+}
+
+.grow-your-baby-section{
+    width: 100%;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    background-color: #00929f;
+}
+.grow-your-baby-section .container{
+    max-width: 1296px;
+    width: auto;
+    margin: 0 auto;
+    height: 235px;
+    position: relative;
+}
+.grow-your-baby-section .container .baby-image{
+    position: absolute;
+    right: 0;
+    top: -33px;
+}
+.grow-your-baby-section .heading{
+    font-size: 31.87px;
+    color: #3f2b56;
+}
+.grow-baby-item-box{
+    text-align: center;
+}
+.grow-baby-item-box .title{
+    font-size: 15px;
+    color: #fff;
+    line-height: 1.1em;
+    margin-top: -15px;
+}
+.note-container{
+    width: 581px;
+    height: 45px;
+    background-repeat: no-repeat;
+    font-size: 12px;
+    color: #fff;
+    position: absolute;
+    right: 170px;
+    bottom: -12px;
+    padding: 15px 15px 6px 35px;
+}
+.note-container span{
+    color: #3f2b56;
+}
+
+
+
+
+
+@media(max-width: 767px){
+    .hero-baby-image-box{
+        background-image: none!important;
+    }
+    .home-hero-section-back{
+        height: 500px;
+    }
+    .hero-baby-image-box{
+        height: 500px;
+    }
+    .hero-content-box-wrapper{
+        height: 500px;
+    }
+    .grow-your-bady-box .heading{
+        font-size: 15px;
+    }
+    .hero-content-box{
+        bottom: 42%;
+    }
+    .grow-your-bady-box{
+        bottom: 7%;
+    }
+    
+    .work-info-item-box{
+        height: auto;
+    }
+    .work-info-item-box .info-box{
+        width: 100%;
+        position: static;
+        display: block;
+        margin-bottom: 20px;
+    }
+    
+    .two-column-content-section{
+        padding-top: 40px;
+        padding-bottom: 30px;
+    }
+    .two-column-content-section .left-column-content{
+        font-size: 18px;
+    }
+    .two-column-content-section .right-column-content{
+        font-size: 15px;
+    }
+    
+    .home-cta-list-section .cta-image-box{
+        margin: 0;
+        height: 225px;
+    }
+    
+    .grow-your-baby-section .container .baby-image{
+        display: none;
+    }
+    .grow-your-baby-section .heading{
+        font-size: 18px;
+    }
+    .grow-your-baby-section .container{
+        height: auto;
+        padding-top: 20px;
+        padding-bottom: 25px;
+    }
+    .note-container{
+        position: static;
+        width: 100%;
+        background-size: cover;
+        height: auto;
+        padding: 25px 10px 25px 50px;
+    }
+    .get-started-section .heading{
+        font-size: 24px;
+    }
+    .get-started-section{
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+    
+    
+    
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    .two-column-content-section .left-column-content{
+        font-size: 25px;
+    }
+    .grow-your-baby-section .container .baby-image{
+        display: none;
+    }
+    .grow-your-baby-section .heading{
+        font-size: 25px;
+    }
+    
+    .work-info-item-box{
+        height: auto;
+    }
+    .work-info-item-box .info-box{
+        width: 100%;
+        position: static;
+        display: block;
+    }
+    
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

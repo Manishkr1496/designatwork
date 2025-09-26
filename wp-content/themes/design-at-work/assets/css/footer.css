@@ -1,0 +1,108 @@
+/*Footer CSSs*/
+#footer-container{
+    width: 100%;
+}
+#footer-container .container{
+    max-width: 1296px;
+    margin: 0 auto;
+    width: auto;
+}
+#footer-container .footer-top-container{
+    width: 100%;
+    padding-top: 20px;
+    padding-bottom: 40px;
+    background-color: #3f2b56;
+}
+#footer-container .footer-top-container .heading{
+    font-size: 18.59px;
+    color: #00919e;
+    padding-bottom: 8px;
+    text-transform: uppercase;
+}
+#footer-container .footer-top-container .content{
+    font-size: 18.59px;
+    color: #fff;
+    line-height: 1.3em;
+}
+#footer-container .footer-bottom-container{
+    width: 100%;
+    padding-top: 25px;
+    padding-bottom: 25px;
+    background-color: #50456d;
+}
+.subscriber-form-wrapper .form-control{
+    background-color: #50456d;
+    color: #fff;
+    border: none;
+    font-style: italic;
+}
+.subscriber-form-wrapper .input-group-addon{
+    background: #00929f; 
+    border-color: #00929f;
+    cursor: pointer;
+    color: #fff;
+    border-radius: 0;
+}
+.subscriber-form-wrapper .form-control:focus .input-group-addon,
+.subscriber-form-wrapper .form-control:active .input-group-addon{
+    color: #fff!important;
+}
+.footer-social-list-box{
+    margin: 0;
+    padding: 0;
+    margin-top: 15px;
+}
+.footer-social-list-box li{
+    display: inline-block;
+    padding-right: 15px;
+}
+.footer-social-list-box li a{
+    font-size: 24px;
+    color: #fff;
+}
+.footer-social-list-box li a:hover,
+.footer-social-list-box li a:active,
+.footer-social-list-box li a:focus{
+    text-decoration: none;
+}
+.footer-menu-list-box{
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+.footer-menu-list-box li{
+    display: inline-block;
+    font-size: 15.93px;
+    color: #fff;
+}
+.footer-menu-list-box li a{
+    color: #fff;
+}
+.footer-menu-list-box li a:hover,
+.footer-menu-list-box li a:active,
+.footer-menu-list-box li a:focus{
+    color: #fff;
+}
+
+
+
+@media(max-width: 767px){
+    /*Footer CSSs*/
+    #footer-container .footer-top-container .content{
+        font-size: 15px;
+    }
+    .footer-menu-list-box li{
+        font-size: 14px;
+    }
+    
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

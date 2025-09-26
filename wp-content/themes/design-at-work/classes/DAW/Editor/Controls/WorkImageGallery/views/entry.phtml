@@ -1,0 +1,14 @@
+<form class="form" method="post" onsubmit="return false">
+    <div class="form-group">
+        <label class="control-label">Image:</label>
+        <?php echo $this->getControlByName("Image")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">Image Link Url:</label>
+        <?php echo $this->getControlByName("ImageLinkUrl")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">Choose Image Container:</label>
+        <?php echo $this->getControlByName("ImageContainer")->render() ?>
+    </div>
+</form>

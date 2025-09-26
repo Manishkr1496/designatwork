@@ -1,0 +1,50 @@
+<form class="form" id="form-cms-editor" onsubmit="return false;">
+    <div class="form-group">
+        <label class="control-label">
+            <?php echo $this->getControlByName("ModalTitle")->getCaption(); ?>
+        </label>
+        <?php echo $this->getControlByName('ModalTitle')->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">
+            <?php echo $this->getControlByName("ShowModalHeader")->getCaption(); ?>
+        </label>
+        <?php echo $this->getControlByName("ShowModalHeader")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">
+            <?php echo $this->getControlByName("ShowModalFooter")->getCaption(); ?>
+        </label>
+        <?php echo $this->getControlByName("ShowModalFooter")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">
+            <?php echo $this->getControlByName("ModalContent")->getCaption(); ?>
+        </label>
+        <?php echo $this->getControlByName("ModalContent")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">
+            <?php echo $this->getControlByName("ModalStyle")->getCaption(); ?>
+        </label>
+        <?php echo $this->getControlByName("ModalStyle")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">
+            <?php echo $this->getControlByName("ModalBackgroundColor")->getCaption(); ?>
+        </label>
+        <?php echo $this->getControlByName("ModalBackgroundColor")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">
+            <?php echo $this->getControlByName("ModalForegroundColor")->getCaption(); ?>
+        </label>
+        <?php echo $this->getControlByName("ModalForegroundColor")->render() ?>
+    </div>
+    <div class="form-group">
+        <label class="control-label">
+            <?php echo $this->getControlByName("ModalTransparency")->getCaption(); ?>
+        </label>
+        <?php echo $this->getControlByName("ModalTransparency")->render() ?>
+    </div>
+</form>

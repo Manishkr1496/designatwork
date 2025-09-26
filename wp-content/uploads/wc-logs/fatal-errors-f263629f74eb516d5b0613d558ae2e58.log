@@ -1,0 +1,123 @@
+2018-04-17T19:20:32+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2018-04-23T19:26:04+00:00 CRITICAL Uncaught Error: Class 'DAW\Editor\Editables\Home\Textbox' not found in H:\www\designatwork\wp-content\themes\design-at-work\classes\DAW\Editor\Editables\Home\Block6.php:43
+Stack trace:
+#0 H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\EditableAbstract.php(346): DAW\Editor\Editables\Home\Block6->getControlFromFactory('CheckOurWork')
+#1 H:\www\designatwork\wp-content\themes\design-at-work\classes\DAW\Editor\Editables\Home\views\BlocksRenderer.phtml(330): MediaTown\Frameworks\FrontendEditor\EditableAbstract->getControlByName('CheckOurWork')
+#2 [internal function]: HomeBlock6_Renderer(Object(DAW\Editor\Editables\Home\Block6))
+#3 H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\EditableAbstract.php(460): call_user_func('HomeBlock6_Rend...', Object(DAW\Editor\Editables\Home\Block6))
+#4 H:\www\designatwork\wp-content\themes\design-at-work\classes\DAW\Editor\Editables\Home\Block6.php(55): MediaTown\Frameworks\FrontendEditor\Edit
+
+2018-04-23T19:26:37+00:00 CRITICAL Uncaught Error: Class 'DAW\Editor\Editables\Home\Textbox' not found in H:\www\designatwork\wp-content\themes\design-at-work\classes\DAW\Editor\Editables\Home\Block6.php:43
+Stack trace:
+#0 H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\EditableAbstract.php(346): DAW\Editor\Editables\Home\Block6->getControlFromFactory('CheckOurWork')
+#1 H:\www\designatwork\wp-content\themes\design-at-work\classes\DAW\Editor\Editables\Home\views\BlocksRenderer.phtml(329): MediaTown\Frameworks\FrontendEditor\EditableAbstract->getControlByName('CheckOurWork')
+#2 [internal function]: HomeBlock6_Renderer(Object(DAW\Editor\Editables\Home\Block6))
+#3 H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\EditableAbstract.php(460): call_user_func('HomeBlock6_Rend...', Object(DAW\Editor\Editables\Home\Block6))
+#4 H:\www\designatwork\wp-content\themes\design-at-work\classes\DAW\Editor\Editables\Home\Block6.php(55): MediaTown\Frameworks\FrontendEditor\Edit
+
+2018-06-06T19:48:39+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2018-06-06T19:54:53+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2018-06-06T20:15:24+00:00 CRITICAL Uncaught Error: Class 'FED\Editor\Filters\FontFilter' not found in H:\www\designatwork\wp-content\themes\design-at-work\header.php:115
+Stack trace:
+#0 [internal function]: {closure}(Object(MediaTown\Frameworks\FrontendEditor\AnonEditable))
+#1 H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\AnonEditable.php(30): call_user_func(Object(Closure), Object(MediaTown\Frameworks\FrontendEditor\AnonEditable))
+#2 H:\www\designatwork\wp-content\themes\design-at-work\header.php(133): MediaTown\Frameworks\FrontendEditor\AnonEditable::initialize('HeaderSetting', Object(MediaTown\Frameworks\FrontendEditor\AnonPage), Object(Closure))
+#3 H:\www\designatwork\wp-includes\template.php(688): require_once('H:\\www\\designat...')
+#4 H:\www\designatwork\wp-includes\template.php(647): load_template('H:\\www\\designat...', true)
+#5 H:\www\designatwork\wp-includes\general-template.php(41): locate_template(Array, true)
+#6 H:\www\designatwork\wp-content\themes\design-at-work\page-home.php(166):
+
+2018-09-14T18:19:54+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2019-02-26T17:30:41+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2019-02-26T17:30:47+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2019-02-26T17:31:22+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2019-02-26T18:33:42+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2019-04-16T14:28:05+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2019-04-17T13:14:51+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2019-04-30T16:38:50+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2019-04-30T17:32:36+00:00 CRITICAL Uncaught Error: Call to undefined method MediaTown\Frameworks\FrontendEditor\AnonEditable::printEditablesStats() in H:\www\designatwork\wp-content\themes\design-at-work\template-landing.php:45
+Stack trace:
+#0 [internal function]: {closure}(Object(MediaTown\Frameworks\FrontendEditor\AnonEditable))
+#1 H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\EditableAbstract.php(460): call_user_func(Object(Closure), Object(MediaTown\Frameworks\FrontendEditor\AnonEditable))
+#2 H:\www\designatwork\wp-content\themes\design-at-work\template-landing.php(80): MediaTown\Frameworks\FrontendEditor\EditableAbstract->renderEditable(Object(Closure))
+#3 H:\www\designatwork\wp-includes\template-loader.php(74): include('H:\\www\\designat...')
+#4 H:\www\designatwork\wp-blog-header.php(19): require_once('H:\\www\\designat...')
+#5 H:\www\designatwork\index.php(17): require('H:\\www\\designat...')
+#6 {main}
+  thrown
+
+2019-04-30T17:33:47+00:00 CRITICAL Uncaught Error: Call to undefined method MediaTown\Frameworks\FrontendEditor\AnonEditable::printEditablesStats() in H:\www\designatwork\wp-content\themes\design-at-work\template-landing.php:45
+Stack trace:
+#0 [internal function]: {closure}(Object(MediaTown\Frameworks\FrontendEditor\AnonEditable))
+#1 H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\EditableAbstract.php(460): call_user_func(Object(Closure), Object(MediaTown\Frameworks\FrontendEditor\AnonEditable))
+#2 H:\www\designatwork\wp-content\themes\design-at-work\template-landing.php(80): MediaTown\Frameworks\FrontendEditor\EditableAbstract->renderEditable(Object(Closure))
+#3 H:\www\designatwork\wp-includes\template-loader.php(74): include('H:\\www\\designat...')
+#4 H:\www\designatwork\wp-blog-header.php(19): require_once('H:\\www\\designat...')
+#5 H:\www\designatwork\index.php(17): require('H:\\www\\designat...')
+#6 {main}
+  thrown
+
+2019-04-30T17:34:05+00:00 CRITICAL Uncaught Error: Call to undefined method MediaTown\Frameworks\FrontendEditor\AnonEditable::printEditablesStats() in H:\www\designatwork\wp-content\themes\design-at-work\template-landing.php:45
+Stack trace:
+#0 [internal function]: {closure}(Object(MediaTown\Frameworks\FrontendEditor\AnonEditable))
+#1 H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\EditableAbstract.php(460): call_user_func(Object(Closure), Object(MediaTown\Frameworks\FrontendEditor\AnonEditable))
+#2 H:\www\designatwork\wp-content\themes\design-at-work\template-landing.php(80): MediaTown\Frameworks\FrontendEditor\EditableAbstract->renderEditable(Object(Closure))
+#3 H:\www\designatwork\wp-includes\template-loader.php(74): include('H:\\www\\designat...')
+#4 H:\www\designatwork\wp-blog-header.php(19): require_once('H:\\www\\designat...')
+#5 H:\www\designatwork\index.php(17): require('H:\\www\\designat...')
+#6 {main}
+  thrown
+
+2020-10-08T18:24:10+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2020-10-08T18:34:05+00:00 CRITICAL Uncaught Exception: Failed to load PageCreator instance.Editable class not found in H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\PageCreator.php:74
+Stack trace:
+#0 H:\www\designatwork\wp-content\themes\design-at-work\template-generic-page.php(170): MediaTown\Frameworks\FrontendEditor\PageCreator::getInstance(Object(MediaTown\Frameworks\FrontendEditor\AnonPage), Object(Closure))
+#1 H:\www\designatwork\wp-includes\template-loader.php(74): include('H:\\www\\designat...')
+#2 H:\www\designatwork\wp-blog-header.php(19): require_once('H:\\www\\designat...')
+#3 H:\www\designatwork\index.php(17): require('H:\\www\\designat...')
+#4 {main}
+  thrown
+
+2020-10-08T19:57:39+00:00 CRITICAL Uncaught Error: Call to undefined method MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader::getFulImage() in H:\www\designatwork\wp-content\themes\design-at-work\classes\DAW\Editor\Controls\WorkList\views\entry.phtml:6
+Stack trace:
+#0 H:\www\designatwork\wp-content\themes\design-at-work\classes\DAW\Editor\Controls\WorkList\Entry.php(28): require()
+#1 H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\Engine.php(680): DAW\Editor\Controls\WorkList\Entry->render()
+#2 H:\www\designatwork\wp-includes\class-wp-hook.php(286): MediaTown\Frameworks\FrontendEditor\Engine->ajaxHandler('')
+#3 H:\www\designatwork\wp-includes\class-wp-hook.php(310): WP_Hook->apply_filters('', Array)
+#4 H:\www\designatwork\wp-includes\plugin.php(453): WP_Hook->do_action(Array)
+#5 H:\www\designatwork\wp-admin\admin-ajax.php(99): do_action('wp_ajax_pageedi...')
+#6 {main}
+  thrown
+
+2020-10-21T14:45:53+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2020-10-26T16:01:33+00:00 CRITICAL Uncaught Error: Class 'DAW\Editor\Editables\Home\Manager' not found in H:\www\designatwork\wp-content\themes\design-at-work\classes\DAW\Editor\Editables\Home\Block8.php:31
+Stack trace:
+#0 H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\EditableAbstract.php(346): DAW\Editor\Editables\Home\Block8->getControlFromFactory('blockContentLis...')
+#1 H:\www\designatwork\wp-content\themes\design-at-work\classes\DAW\Editor\Editables\Home\views\BlocksRenderer.phtml(569): MediaTown\Frameworks\FrontendEditor\EditableAbstract->getControlByName('blockContentLis...')
+#2 [internal function]: HomeBlock8_Renderer(Object(DAW\Editor\Editables\Home\Block8))
+#3 H:\www\designatwork\wp-content\themes\design-at-work\lib\MediaTown\Frameworks\FrontendEditor\EditableAbstract.php(460): call_user_func('HomeBlock8_Rend...', Object(DAW\Editor\Editables\Home\Block8))
+#4 H:\www\designatwork\wp-content\themes\design-at-work\classes\DAW\Editor\Editables\Home\Block8.php(52): MediaTown\Frameworks\Fronten
+
+2020-10-26T21:06:46+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2020-10-29T20:45:35+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2020-10-29T20:45:42+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2020-10-30T12:52:57+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+
+2020-10-30T13:05:05+00:00 CRITICAL Maximum execution time of 30 seconds exceeded
+

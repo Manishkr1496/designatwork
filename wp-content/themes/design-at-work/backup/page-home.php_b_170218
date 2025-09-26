@@ -1,0 +1,357 @@
+<?php
+add_action('wp_head', function(){
+?>
+    <link rel="stylesheet" type="text/css" href="assets/css/home.css" />
+    <style>
+        #bannerCarousel .item{
+            background-size: cover;
+            height: 975px;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+        }
+        .home-hero-section-back{
+            height: 975px;
+            margin: auto;
+            position: relative;
+        }
+        .hero-content-box-wrapper{
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+        }
+        #babyHeadContainer{
+            position: absolute;
+            right: 5%;
+            bottom: 125px;
+        }
+        .grow-your-bady-box{
+            margin-left: 5%;
+            bottom: 10%;
+        }
+        .hero-content-box{
+            margin-left: 5%;
+            max-width: 480px;
+            color: #fff;
+            bottom: 50%;
+        }
+        @media(max-width: 767px){
+            #bannerCarousel .item,
+            .home-hero-section-back{
+                height: 600px;
+                font-size: 80% !important;
+
+            }
+            .grow-your-bady-box{
+                width: 100%;
+                text-align: center;
+                margin-left: 0;
+            }
+            #babyHeadContainer{
+                left: 0;
+                bottom: 30%;
+                width: 100%;
+                text-align: center;
+            }
+            #babyHead{
+                max-width: 125px;
+            }
+            .hero-content-box{
+                bottom: 55%;
+            }
+        }
+        @media(min-width: 768px) and (max-width: 960px){
+            .grow-your-bady-box{
+                width: 100%;
+                text-align: center;
+                margin-left: 0;
+            }
+            #babyHeadContainer{
+                bottom: 40%;
+            }
+            #babyHead{
+                height: 400px;
+            }
+            .hero-content-box{
+                max-width: 300px;
+                bottom: 40%;
+            }
+        }
+        @media(min-width: 961px) and (max-width: 1024px){
+            .grow-your-bady-box{
+                width: 100%;
+                text-align: center;
+                margin-left: 0;
+            }
+            #babyHeadContainer{
+                bottom: 35%;
+            }
+            #babyHead{
+                height: 400px;
+            }
+        }
+        @media(min-width: 1169px) and (max-width: 1699px){
+            .grow-your-bady-box{
+                width: 561px;
+            }
+        }
+        @media(min-width: 1700px){
+            #babyHeadContainer{
+                right: 15%;
+            }
+            .grow-your-bady-box{
+                margin-left: 15%;
+                bottom: 15%;
+                width: 561px;
+            }
+            .hero-content-box{
+                margin-left: 15%;
+            }
+        }
+    </style>
+<?php
+});
+get_header();
+?>
+<div class="body">
+    <section class="home-hero-section">
+        <div class="home-hero-section-back setBackground">
+            <div class="carousel slide" id="bannerCarousel">
+                <div class="carousel-inner">
+                    <div class="item active"
+                         data-down-arrow="assets/images/home/icon-scroll-down.png"
+                         data-baby-head="assets/images/home/hero-baby-purple.png"
+                         style="background-image: url(assets/images/home/hero-banner-purple.png);"></div>
+                    <div class="item"
+                         data-down-arrow="assets/images/home/icon-scroll-down-red.png"
+                         data-baby-head="assets/images/home/hero-baby-red.png"
+                         style="background-image: url(assets/images/home/hero-banner-red.png)"></div>
+                    <div class="item"
+                         data-down-arrow="assets/images/home/icon-scroll-down-tan.png"
+                         data-baby-head="assets/images/home/hero-baby-tan.png"
+                         style="background-image: url(assets/images/home/hero-banner-tan.png)"></div>
+                </div>
+            </div>
+            <div class="hero-content-box-content-wrapper">
+                <div class="hero-content-box-wrapper">
+                    <div class="container">
+                        <div class="hero-content-box">
+                            <p style="font-size: 60px; line-height: 65px; font-weight: bold;">
+                                It’s more than your business—
+                            </p>
+                            <p style="font-size: 40px; font-weight: bold;">
+                                IT'S YOUR <span style="color: #32beca;">BABY.</span>
+                            </p>
+                        </div>
+                        <div class="grow-your-bady-box">
+                            <div class="fontWeightOpenSansBold heading">
+                                We help you grow your baby.
+                            </div>
+                            <br />
+                            <div class="text-center">
+                                <span class="go-to-bottom" onclick="$('body,html').animate({scrollTop: $('.two-column-content-section').offset().top})"><img id="downArrow" src="assets/images/home/icon-scoll-down.png" alt="Image" class="img-responsive" /></span>
+                            </div>
+                        </div>
+                        <div id="babyHeadContainer">
+                            <img id="babyHead" alt="" src="assets/images/home/hero-baby-purple.png" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End of <section class="home-hero-section"> -->
+    
+    <section class="two-column-content-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6">  
+                    <div class="left-column-content fontWeightOpenSansLight">
+                        In your business, you're constantly looking for an edge to help you reach more potential customers, outpace your competition and increase your bottom line. marketing. Existing relationships and word-of-mouth can only get you so far. Taking your business to the next level requires effective marketing.
+                    </div>
+                    <div class="visible-xs"><br /><br /></div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="right-column-content fontWeightOpenSansLight">
+                        Since 1990, Design At Work has delivered branding, a0dvertising, marketing and public relations expertise to hundreds of businesses like yours. As a leading full-service Houston marketing and advertising agency, we help our clients develop a unique image, build awareness, generate buzz and create demand for their product or service. Leveraging a proven methodology, our team can function seamlessly as an extension of your marketing team or as a fully-outsourced marketing solution.
+                        <br />
+                        <a href="#" class="btn hvr-push see-what-can-we-do-btn fontWeightOpenSansBold">see what we can do</a> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End of <section class="two-column-content-section"> -->
+    
+    <section class="home-cta-list-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6 col-md-7">
+                    <div class="work-info-item-box">
+                        <a href="#">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(assets/images/home/home-page-imgge1.jpg);" />
+                        </a>
+                        <a href="#" class="info-box fontWeightOpenSansNormal fadeInRight animated">
+                            <span class="fontWeightOpenSansBold">Island Famous</span> 
+                            <br /><br />
+                            Galveston restaurant and bar venue needed
+                            a cohesive brand to pull their multiple venues together and bring in seawall visitors.
+                            <br /><br />
+                            <img src="assets/images/home/icon-arrow.png" alt="Arrow" />
+                        </a>
+                    </div>
+                    <div class="visible-xs"><br /></div>
+                </div>
+                <div class="col-sm-6 col-md-5">
+                    <div class="work-info-item-box">
+                        <a href="#">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(assets/images/home/home-page-imgge2.jpg);" />
+                        </a>
+                        <a href="#" class="info-box fontWeightOpenSansNormal fadeInRight animated">
+                            <span class="fontWeightOpenSansBold">Island Famous</span> 
+                            <br /><br />
+                            Galveston restaurant and bar venue needed
+                            a cohesive brand to pull their multiple venues together and bring in seawall visitors.
+                            <br /><br />
+                            <img src="assets/images/home/icon-arrow.png" alt="Arrow" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-sm-6 col-md-5">
+                    <div class="work-info-item-box">
+                        <a href="#">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(assets/images/home/home-page-imgge3.jpg);" />
+                        </a>
+                        <a href="#" class="info-box fontWeightOpenSansNormal fadeInRight animated">
+                            <span class="fontWeightOpenSansBold">Island Famous</span> 
+                            <br /><br />
+                            Galveston restaurant and bar venue needed
+                            a cohesive brand to pull their multiple venues together and bring in seawall visitors.
+                            <br /><br />
+                            <img src="assets/images/home/icon-arrow.png" alt="Arrow" />
+                        </a>
+                    </div>
+                    <div class="visible-xs"><br /></div>
+                </div>
+                <div class="col-sm-6 col-md-7">
+                    <div class="work-info-item-box">
+                        <a href="#">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="CTA Image" class="cta-image-box img-responsive setBackground" style="background-image: url(assets/images/home/home-page-imgge4.jpg);" />
+                        </a>
+                        <a href="#" class="info-box fontWeightOpenSansNormal fadeInRight animated">
+                            <span class="fontWeightOpenSansBold">Island Famous</span> 
+                            <br /><br />
+                            Galveston restaurant and bar venue needed
+                            a cohesive brand to pull their multiple venues together and bring in seawall visitors.
+                            <br /><br />
+                            <img src="assets/images/home/icon-arrow.png" alt="Arrow" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <br /><br />
+            <a href="#">
+                <img src="assets/images/home/view-more-box-back.png" alt="View More" class="img-responsive hidden-xs" style="width: 100%;"  />
+                <img src="assets/images/home/view-more-box-bac-xs.png" alt="View More" class="img-responsive visible-xs" style="width: 100%;"  />
+            </a>
+        </div>
+    </section>
+    <!-- End of <section class="home-cta-list-section"> -->
+    
+    
+    <section class="grow-your-baby-section">
+        <div class="container">
+            <div class="heading fontWeightOpenSansSemiBold">
+                The right formula for helping you <span class="fontWeightOpenSansBold">grow your baby</span> includes:
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-sm-2">
+                    <div class="grow-baby-item-box">
+                        <img src="assets/images/home/right-formula-img1.png" alt="Image" class="img-responsive" style="margin: 0 auto;" />
+                        <div class="title fontWeightOpenSansBold">
+                            Advertising + BRANDING + marketing
+                        </div>
+                    </div>
+                    <div class="visible-xs"><br /><br /></div>        
+                </div>
+                <div class="col-sm-2">
+                    <div class="grow-baby-item-box">
+                        <img src="assets/images/home/right-formula-img2.png" alt="Image" class="img-responsive" style="margin: 0 auto;" />
+                        <div class="title fontWeightOpenSansBold">
+                            Account management
+                        </div>
+                    </div>
+                    <div class="visible-xs"><br /><br /></div>        
+                </div>
+                <div class="col-sm-2">
+                    <div class="grow-baby-item-box">
+                        <img src="assets/images/home/right-formula-img3.png" alt="Image" class="img-responsive" style="margin: 0 auto;" />
+                        <div class="title fontWeightOpenSansBold">
+                            Public Relations + Copywriting
+                        </div>
+                    </div>
+                    <div class="visible-xs"><br /><br /></div>        
+                </div>
+                <div class="col-sm-2">
+                    <div class="grow-baby-item-box">
+                        <img src="assets/images/home/right-formula-img4.png" alt="Image" class="img-responsive" style="margin: 0 auto;" />
+                        <div class="title fontWeightOpenSansBold">
+                            Graphic Design + Branding
+                        </div>
+                    </div>
+                    <div class="visible-xs"><br /><br /></div>        
+                </div>
+                <div class="col-sm-2">
+                    <div class="grow-baby-item-box">
+                        <img src="assets/images/home/right-formula-img5.png" alt="Image" class="img-responsive" style="margin: 0 auto;" />
+                        <div class="title fontWeightOpenSansBold">
+                            Website + SEO
+                        </div>
+                    </div>
+                    <div class="visible-xs"><br /><br /></div>        
+                </div>
+            </div>
+            <br />
+            <div class="note-container fontWeightOpenSansNormal" style="background-image: url(assets/images/home/note-box-bg.png);">
+                <span class="fontWeightOpenSansBold">MEET KIRBY.</span> He has served as Design At Work's official "Grow Your Baby" mascot since 2009.
+            </div>
+            <img src="assets/images/home/home-baby-img.png" alt="Bady Image" class="img-responsive baby-image" />
+        </div>
+    </section>
+    <!-- End of <section class="grow-your-baby-section"> -->
+    
+    <section class="get-started-section">
+        <div class="container">
+            <div class="heading fontWeightOpenSansBold">
+                Ready to get started?
+            </div>
+            <br />
+            <a href="#" class="btn hvr-push contact-us-btn fontWeightOpenSansSemiBold">Contact Us</a>
+        </div>
+    </section>
+    <!-- End of <section class="get-started-section"> -->
+    
+</div>
+<?php add_action('wp_footer', function(){ ?>
+<script>
+    $('#bannerCarousel').on('slide.bs.carousel', function(event){
+        var slide = event.relatedTarget;
+        var babyHeadImage = $(slide).attr('data-baby-head');
+        var downArrowImage = $(slide).attr('data-down-arrow');
+        $('#babyHead').fadeOut(function () {
+            $('#babyHead').attr('src', babyHeadImage);
+            $('#babyHead').fadeIn();
+        });
+        $('#downArrow').fadeOut(function(){
+            $('#downArrow').attr('src', downArrowImage);
+            $('#downArrow').fadeIn();
+        });
+    });
+
+</script>
+<?php }); ?>
+<?php get_footer(); ?>

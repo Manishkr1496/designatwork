@@ -1,0 +1,84 @@
+<?php if(\MediaTown\Frameworks\FrontendEditor\Engine::getInstance()->isEditorEnabled()): ?>
+    <div
+            id="<?php echo $this->getId() ?>"
+            class="mtm-silent-cms-editable dropup"
+            data-cms-editable-silent="true"
+            data-page-id="<?php echo $this->getPage()->getId() ?>"
+            data-editable-id="<?php echo $this->getId() ?>"
+            data-has-frontend-editor="<?php echo ($this->hasFrontEditor ? 'true' : 'false') ?>"
+            data-has-inline-editor="<?php echo ($this->hasInlineEditor ? 'true' : 'false') ?>"
+            data-refresh-page-on-edit="<?php echo ($this->_refreshpage ? 'true' : 'false') ?>"
+    >
+        <button class="btn btn-sm btn-default" onclick="CMSPageHandler.getFrontendEditor(this)"><i class="fa fa-tv"></i> Modal Manager</button>
+    </div>
+    <?php
+        $modals = $this->getControlByName("Manager")->getControls();
+        if(count($modals) > 0):
+    ?>
+    <!-- #START# Rendering List of Modals -->
+    <?php foreach($modals as $modal): ?>
+        <!-- Modal (Id: <?php echo $modal->getId() ?>, Title: <?php echo $modal->getControlByName("ModalTitle")->getValue() ?>) -->
+        <div data-modal-manager="<?php echo htmlentities($modal->getControlByName("ModalTitle")->getValue()) ?>" class="modal fade <?php if($modal->getControlByName("ModalStyle")->getValue() == "fullscreen"): ?>modal-fullscreen<?php endif; ?>" id="<?php echo $modal->getId() ?>">
+            <div class="modal-dialog"
+                 style="background: #<?php echo $modal->getControlByName("ModalBackgroundColor")->getValue();  ?>;
+                     opacity: <?php echo $modal->getControlByName("ModalTransparency")->getValue() / 100 ?>;
+                     color: #<?php echo $modal->getControlByName("ModalForegroundColor")->getValue() ?>;"
+            >
+                <div class="modal-content">
+                    <?php if((bool)$modal->getControlByName("ShowModalHeader")->getValue()): ?>
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title"><?php echo $modal->getControlByName("ModalTitle")->getValue() ?></h4>
+                        </div>
+                    <?php endif; ?>
+                    <div class="modal-body">
+                        <?php echo $modal->getControlByName("ModalContent")->getValue() ?>
+                    </div>
+                    <?php if((bool)$modal->getControlByName("ShowModalFooter")->getValue()): ?>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> CLOSE</button>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    <?php endforeach; ?>
+    <!-- #END# Rendering List of Modals -->
+    <?php endif; ?>
+<?php else: ?>
+    <?php
+        $modals = $this->getControlByName("Manager")->getControls();
+        if(count($modals) > 0):
+    ?>
+    <!-- #START# Rendering List of Modals -->
+    <?php foreach($modals as $modal): ?>
+        <!-- Modal (Id: <?php echo $modal->getId() ?>, Title: <?php echo $modal->getControlByName("ModalTitle")->getValue() ?>) -->
+        <div data-modal-manager="<?php echo htmlentities($modal->getControlByName("ModalTitle")->getValue()) ?>" class="modal fade <?php if($modal->getControlByName("ModalStyle")->getValue() == "fullscreen"): ?>modal-fullscreen<?php endif; ?>" id="<?php echo $modal->getId() ?>">
+            <div class="modal-dialog"
+                 style="background: #<?php echo $modal->getControlByName("ModalBackgroundColor")->getValue();  ?>;
+                     opacity: <?php echo $modal->getControlByName("ModalTransparency")->getValue() / 100 ?>;
+                     color: #<?php echo $modal->getControlByName("ModalForegroundColor")->getValue() ?>;"
+            >
+                <div class="modal-content">
+                    <?php if((bool)$modal->getControlByName("ShowModalHeader")->getValue()): ?>
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title"><?php echo $modal->getControlByName("ModalTitle")->getValue() ?></h4>
+                        </div>
+                    <?php endif; ?>
+                    <div class="modal-body">
+                        <?php echo $modal->getControlByName("ModalContent")->getValue() ?>
+                    </div>
+                    <?php if((bool)$modal->getControlByName("ShowModalFooter")->getValue()): ?>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> CLOSE</button>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    <?php endforeach; ?>
+    <!-- #END# Rendering List of Modals -->
+    <?php endif; ?>
+<?php endif; ?>
+

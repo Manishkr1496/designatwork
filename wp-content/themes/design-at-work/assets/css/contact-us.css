@@ -1,0 +1,160 @@
+/*Contact Us page CSSs*/
+.contact-hero-section{
+    width: 100%;    
+}
+.contact-hero-section-back{
+    height: 376px;
+}
+.contact-hero-section-content-wrapper{
+    width: 100%;
+    height: 376px;
+    position: relative;
+}
+.contact-hero-content-box{
+    width: 100%;
+    position: absolute;
+    bottom: 17%;
+    text-align: center;
+}
+.contact-hero-content-box .heading{
+    font-size: 68px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.contact-details-section{
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 50px;
+}
+.contact-details-section .details{
+    font-size: 16px;
+    color: #3f2b56;
+    line-height: 1.5em;
+    padding-bottom: 10px;
+}
+.contact-details-section .heading{
+    color:  #3f2b56;
+    font-size: 28px;
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    padding-top: 5px;
+}
+
+.contact-form-wrapper{
+    max-width: 500px;
+}
+.contact-form-wrapper .form-control{
+    font-size: 16px;
+    color: #3f2b56;
+    height: 40px;
+    background-color: #ebe9ee;
+    border-radius: 0;
+}
+.contact-form-wrapper  input::-webkit-input-placeholder {
+    color: #3f2b56 !important;
+}
+ 
+.contact-form-wrapper  input:-moz-placeholder { /* Firefox 18- */
+    color: #3f2b56 !important;  
+}
+ 
+.contact-form-wrapper  input::-moz-placeholder {  /* Firefox 19+ */
+    color: #3f2b56 !important;
+}
+ 
+.contact-form-wrapper  input:-ms-input-placeholder {  
+    color: #3f2b56 !important;
+}
+.contact-form-wrapper  textarea::-webkit-input-placeholder {
+    color: #3f2b56 !important;
+}
+ 
+.contact-form-wrapper  textarea:-moz-placeholder { /* Firefox 18- */
+    color: #3f2b56 !important;
+}
+ 
+.contact-form-wrapper  textarea::-moz-placeholder {  /* Firefox 19+ */
+    color: #3f2b56 !important;
+}
+ 
+.contact-form-wrapper  textarea:-ms-input-placeholder {  
+    color: #3f2b56 !important;
+}
+.contact-form-submit-btn{
+    width: 150px;
+    height: 40px;
+    background-color: #fff;
+    border-radius: 0;
+    border-color: #00919e;
+    font-size: 14px;
+    color: #00919e;
+}
+.contact-form-submit-btn:hover,
+.contact-form-submit-btn:active,
+.contact-form-submit-btn:focus{
+    color: #00919e;
+}
+.ct-blue, .checkbox-blue.checkbox.checked .second-icon, .checkbox-blue.checkbox.checked, .radio-blue.radio.checked .second-icon, .radio-blue.radio.checked{
+    color: #00919e;
+}
+
+.contact-details-box .title{
+    font-size: 16px;
+    color: #00929f;
+    padding-bottom: 5px;
+    text-transform: uppercase;
+}
+.contact-details-box .desc{
+    font-size: 16px;
+    color: #3f2b56;
+    line-height: 1.6em;
+}
+.contact-details-box .desc span{
+    color: #00929f;
+}
+
+.contact-us-map-section{
+    width: 100%;
+}
+.contact-us-map-section-back{
+    height: 577px;
+}
+
+
+@media(max-width: 767px){
+    .contact-hero-section-back{
+        height: auto;
+    }
+    .contact-hero-section-content-wrapper{
+        height: auto;
+    }
+    .contact-hero-content-box{
+        width: 100%;
+        position: static;
+        padding-top: 70px;
+        padding-bottom: 30px;
+    }
+    .contact-hero-content-box .heading{
+        font-size: 31px;
+    }
+    .contact-details-section .heading{
+        font-size: 20px;
+    }
+    .contact-details-section{
+        padding-bottom: 25px;
+    }
+    .contact-us-map-section-back{
+        height: 250px;
+    }
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

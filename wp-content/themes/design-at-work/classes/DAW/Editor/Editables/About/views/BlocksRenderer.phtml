@@ -1,0 +1,267 @@
+<?php function AboutBlock1_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<section class="how-we-do-it-hero-section"
+         id="<?php echo $editor->getId() ?>"
+         data-anchor="Hero Block"
+         data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="how-we-do-it-hero-section-back setBackground" style="background-image: url(<?php echo (empty($editor->getControlByName("Background")->getFullImage()) ? "assets/images/how-do-it/how-do-it-hero-section-back.jpg" : $editor->getControlByName("Background")->getFullImage()) ?>);">
+        <div class="container">
+            <div class="how-we-do-it-hero-content-wrapper">
+                <div class="how-we-do-it-hero-content-box">
+                    <div class="text-center">
+                        <div class="heading fontWeightOpenSansBold">
+                            <?php echo $editor->getControlByName("Header")->getValue(); ?>
+                        </div>
+                        <div class="desc fontWeightOpenSansLight">
+                            <?php echo $editor->getControlByName("SubHeader")->getValue(); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End of <section class="how-we-do-it-hero-section"> -->
+<?php } ?>
+
+<?php function AboutBlock2_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<section class="single-column-content-section"
+         id="<?php echo $editor->getId() ?>"
+         data-anchor="Content Block"
+         data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="container">
+        <div style="max-width: 970px; margin: 0 auto;">
+            <div class="content-box fontWeightOpenSansLight">
+                <?php if(\MediaTown\Frameworks\FrontendEditor\Engine::getInstance()->isEditorEnabled()): ?>
+                    <?php echo $editor->getControlByName("Content")->getValue(); ?>
+                <?php else: ?>
+                    <?php echo apply_filters('the_content', $editor->getControlByName("Content")->getValue()); ?>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End of <section class="single-column-content-section"> -->
+<?php } ?>
+
+<?php function AboutBlock3_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<section class="marketing-department-section"
+         id="<?php echo $editor->getId() ?>"
+         data-anchor="Content Block"
+         data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="container">
+        <div style="max-width: 640px; margin: 0 auto;" class="heading fontWeightOpenSansLight">
+            <?php echo $editor->getControlByName("Header")->getValue() ?>
+        </div>
+        <br /><br />
+        <img src="assets/images/how-do-it/marketing-department-arrow-image.png" alt="Image" class="img-responsive" style="margin: 0 auto;" />
+        <br /><br />
+    </div>
+    <style scoped="">
+        .features-slider-wrapper{
+            width: 100%; 
+            height: 150px; 
+            position: relative;
+        }
+        .features-slider-scrollpane{
+            margin: auto;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+        .features-slider-wrapper .slider-control{
+            color: #ccc;
+            font-size: 40px;
+            font-weight: 400;
+            position: absolute;
+            top: 25%;
+            z-index: 500;
+        }
+        .features-slider-wrapper .slider-control.right{
+            padding-left: 3px;
+            right: 3px;
+        }
+        .features-slider-wrapper .slider-control.left{
+            left: 3px;
+            padding-right: 3px;
+        }
+        .marketing-department-list-box{
+            margin: 0;
+            padding: 0;
+        }
+        .marketing-department-list-box > li{
+            display: inline-block!important;
+            width: 210px!important;
+            margin-right: 15px!important;
+            vertical-align: top!important;
+        }
+    </style>
+    <div class="marketing-department-list-box-wrapper">
+        <div style="max-width: 904px; margin: 0 auto; position: relative;">
+            <img src="assets/images/how-do-it/dotted-img.png" alt="Image" class="img-responsive horizontal-line-img hidden-xs"  />
+            <div class="features-slider-wrapper">
+                <a class="slider-control left" href="javascript:void(0);" onclick="$('.marketing-department-list-box').mtmSlider('prev')">
+                    <span class="fa fa-angle-left"></span>
+                </a>
+                <a class="slider-control right" href="javascript:void(0);" onclick="$('.marketing-department-list-box').mtmSlider('next')">
+                    <span class="fa fa-angle-right"></span>
+                </a>
+                <div class="features-slider-scrollpane">
+                    <ul class="marketing-department-list-box" data-slide-width="230" style="padding-left: 0; margin-left: 0;">
+                        <?php
+                            $features = $editor->getControlByName("FeatureList")->getControls();
+                            if(count($features) > 0):
+                        ?>
+                            <?php foreach($features as $entry): ?>
+                                <li>
+                                    <div class="marketing-department-item-box">
+                                        <a target="<?php echo $entry->getControlByName(\MediaTown\Frameworks\FrontendEditor\Controls\DataList\Manager::FEATURE_LINK_TRAGET)->getValue(); ?>" href="<?php echo $entry->getControlByName(\MediaTown\Frameworks\FrontendEditor\Controls\DataList\Manager::FEATURE_LINK_URL)->getValue(); ?>">
+                                            <img src="<?php echo $entry->getControlByName(\MediaTown\Frameworks\FrontendEditor\Controls\DataList\Manager::FEATURE_IMAGE)->getFullImage(); ?>"  alt="Image" class="img-responsive" style="margin: 0 auto;"/>
+                                        </a>
+                                        <a target="<?php echo $entry->getControlByName(\MediaTown\Frameworks\FrontendEditor\Controls\DataList\Manager::FEATURE_LINK_TRAGET)->getValue(); ?>" href="<?php echo $entry->getControlByName(\MediaTown\Frameworks\FrontendEditor\Controls\DataList\Manager::FEATURE_LINK_URL)->getValue(); ?>" class="title fontWeightOpenSansBold" style="color: #fff;">
+                                            <?php echo $entry->getControlByName(\MediaTown\Frameworks\FrontendEditor\Controls\DataList\Manager::FEATURE_HEADER)->getValue(); ?>
+                                        </a>
+                                    </div>
+                                </li>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                        <li>
+                            <div class="marketing-department-item-box">
+                                <img src="assets/images/how-do-it/marketing-department-img1.png"  alt="Image" class="img-responsive" style="margin: 0 auto;"/>
+                                <div class="title fontWeightOpenSansBold">
+                                    ACCOUNT <br />
+                                    MANAGEMENT
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="marketing-department-item-box">
+                                <img src="assets/images/how-do-it/marketing-department-img1.png"  alt="Image" class="img-responsive" style="margin: 0 auto;"/>
+                                <div class="title fontWeightOpenSansBold">
+                                    Public Relations + Copywriting
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="marketing-department-item-box">
+                                <img src="assets/images/how-do-it/marketing-department-img1.png"  alt="Image" class="img-responsive" style="margin: 0 auto;"/>
+                                <div class="title fontWeightOpenSansBold">
+                                    Graphic Design
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="marketing-department-item-box">
+                                <img src="assets/images/how-do-it/marketing-department-img1.png"  alt="Image" class="img-responsive" style="margin: 0 auto;"/>
+                                <div class="title fontWeightOpenSansBold">
+                                    Website + seo
+                                </div>
+                            </div>
+                        </li> 
+                        <?php endif; ?>
+                    </ul>
+                </div>    
+            </div>
+            <!--
+            <ul class="marketing-department-list-box">
+            <?php
+                $features = $editor->getControlByName("FeatureList")->getControls();
+                if(count($features) > 0):
+            ?>
+                <?php foreach($features as $entry): ?>
+                    <li>
+                        <div class="marketing-department-item-box">
+                            <img src="<?php echo $entry->getControlByName(\MediaTown\Frameworks\FrontendEditor\Controls\DataList\Manager::FEATURE_IMAGE)->getFullImage(); ?>"  alt="Image" class="img-responsive" style="margin: 0 auto;"/>
+                            <div class="title fontWeightOpenSansBold">
+                                <?php echo $entry->getControlByName(\MediaTown\Frameworks\FrontendEditor\Controls\DataList\Manager::FEATURE_HEADER)->getValue(); ?>
+                            </div>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <li>
+                    <div class="marketing-department-item-box">
+                        <img src="assets/images/how-do-it/marketing-department-img1.png"  alt="Image" class="img-responsive" style="margin: 0 auto;"/>
+                        <div class="title fontWeightOpenSansBold">
+                            ACCOUNT <br />
+                            MANAGEMENT
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="marketing-department-item-box">
+                        <img src="assets/images/how-do-it/marketing-department-img1.png"  alt="Image" class="img-responsive" style="margin: 0 auto;"/>
+                        <div class="title fontWeightOpenSansBold">
+                            Public Relations + Copywriting
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="marketing-department-item-box">
+                        <img src="assets/images/how-do-it/marketing-department-img1.png"  alt="Image" class="img-responsive" style="margin: 0 auto;"/>
+                        <div class="title fontWeightOpenSansBold">
+                            Graphic Design
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="marketing-department-item-box">
+                        <img src="assets/images/how-do-it/marketing-department-img1.png"  alt="Image" class="img-responsive" style="margin: 0 auto;"/>
+                        <div class="title fontWeightOpenSansBold">
+                            Website + seo
+                        </div>
+                    </div>
+                </li>
+            <?php endif; ?>
+            </ul>
+            -->
+        </div>
+    </div>
+</section>
+<?php add_action('wp_footer', function(){ ?>
+    <script src="assets/js/mtmslider.js"></script>
+    <script>
+       $(document).ready(function(){
+            $('.marketing-department-list-box').mtmSlider('init');
+        });
+        $(".marketing-department-list-box").swiperight(function(){  
+            $(".marketing-department-list-box").mtmSlider('prev');  
+        });  
+        $(".marketing-department-list-box").swipeleft(function(){  
+            $(".marketing-department-list-box").mtmSlider('next');  
+        });
+    </script>
+<?php }) ?>
+<?php } ?>
+
+<?php function AboutBlock4_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<section class="lets-talk-section"
+         id="<?php echo $editor->getId() ?>"
+         data-anchor="Content Block"
+         data-block-caption="<?php echo $editor->getCaption() ?>"
+>
+    <div class="container">
+        <div class="heading fontWeightOpenSansBold">
+            <?php echo $editor->getControlByName('Header')->getValue() ?>
+        </div>
+        <div class="sub-heading fontWeightOpenSansLight">
+            <?php echo $editor->getControlByName('SubHeader')->getValue() ?>
+        </div>
+        <br />
+        <?php
+            $link = $editor->getControlByName('Link');
+            if(!empty($link->getLinkCaption())):
+        ?>
+            <?php if($link->isURL()): ?>
+                <a href="<?php echo $link->getURL() ?>" target="<?php echo $link->getTarget() ?>" class="btn hvr-push lets-talk-about-it-btn fontWeightOpenSansSemiBold"><?php echo $link->getLinkCaption() ?></a>
+            <?php elseif($link->isAnchor()): ?>
+                <a href="#<?php echo $link->getAnchor() ?>" data-cms-author="true" class="btn hvr-push lets-talk-about-it-btn fontWeightOpenSansSemiBold"><?php echo $link->getLinkCaption() ?></a>
+            <?php elseif($link->isModal()): ?>
+                <a href="<?php echo $link->getModal() ?>" data-toggle="modal" class="btn hvr-push lets-talk-about-it-btn fontWeightOpenSansSemiBold"><?php echo $link->getLinkCaption() ?></a>
+            <?php endif; ?>
+        <?php endif; ?>
+    </div>
+</section>
+<?php } ?>

@@ -1,0 +1,56 @@
+<h3 style="margin-top: 0;">List of Modals:</h3>
+<button class="btn btn-default" type="button"
+        onclick="CMSPageHandler.addControl({element: this, pageId: '<?php echo  $this->getEditable()->getPage()->getId(); ?>', editableId: '<?php echo $this->getEditable()->getId() ?>', parentControlId: '<?php echo $this->getId() ?>', callback: 'addNewModal'})"
+        data-loading-text="<i class='fa fa-cog fa-spin'></i> Please wait..."
+        style="margin-bottom: 15px;"
+>
+    <i class="fa fa-plus"></i> Add New Modal
+</button>
+<?php
+$entries = $this->getControls();
+if(count($entries) == 0):
+    ?>
+    <div class="text-center">
+        <span class="label label-info">No modal has been added yet</span>
+    </div>
+<?php else: ?>
+    <style scoped="">
+        #listControl li{
+            display: inline-block;
+            width: 25%;
+            vertical-align: top;
+        }
+        #listControl li .thumbnail{
+            margin: 5px;
+        }
+    </style>
+    <ul style="margin: 0px; padding: 0px;" id="listControl" >
+        <?php foreach($entries as $index => $entry): ?>
+            <li>
+                <input type="hidden" name="corderModalManager[]" value="<?php echo $index ?>" />
+                <div class="thumbnail">
+                    <div class="text-center" style="font-size: 48px;">
+                        <i class="fa fa-tv" style="width: auto;"></i>
+                    </div>
+                    <h4 class="text-center"><?php echo $entry->getControlByName('ModalTitle')->getValue() ?></h4>
+                    <hr />
+                    <div class="text-right">
+                        <button class="btn btn-xs btn-default" type="button" data-loading-text="<i class='fa fa-cog fa-spin'></i>"
+                                onclick="CMSPageHandler.editControl({element: this, pageId: '<?php echo $this->getEditable()->getPage()->getId(); ?>', editableId: '<?php echo $this->getEditable()->getId() ?>', controlId: '<?php echo $entry->getId() ?>' })"
+                        >
+                            <i class="fa fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-xs btn-danger btn-fill" type="button" data-loading-text="<i class='fa fa-cog fa-spin'></i>"
+                                onclick="CMSPageHandler.deleteControl({element: this, pageId: '<?php echo $this->getEditable()->getPage()->getId(); ?>', editableId: '<?php echo $this->getEditable()->getId() ?>', controlId: '<?php echo $entry->getId() ?>' })"
+                        >
+                            <i class="fa fa-times"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <script>
+        $('#listControl').sortable();
+    </script>
+<?php endif; ?>

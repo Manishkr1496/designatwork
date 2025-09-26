@@ -1,0 +1,180 @@
+<?php function CareerBlock1_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<section class="culture-hero-section" id="Anchor-<?php echo $editor->getId() ?>" data-anchor="Hero Block" data-block-caption="<?php echo $editor->getCaption() ?>">
+    <?php 
+        $backgroundImage = $editor->getControlByName('BackgroundImage')->getFullImage();
+        if(empty($backgroundImage)){
+            $backgroundImage = "assets/images/culture/culture-hero-section-back.jpg"; 
+        }
+    ?>
+    <?php if($editor->getControlByName("BackgroundImage")->getExtension("Parallax")->isEnabled()): ?>
+    <div class="culture-hero-section-back parallax-window" <?php echo $editor->getControlByName("BackgroundImage")->getExtension("Parallax")->getData() ?>>
+    <?php else: ?>
+    <div class="culture-hero-section-back setBackground" style="background-image: url(<?php echo $backgroundImage; ?>);">
+    <?php endif; ?>
+        <div class="container">
+            <div class="culture-hero-section-content-wrapper">
+                <div class="culture-hero-content-box">
+                    <div style="max-width: 970px; margin: 0 auto;">
+                        <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End of <section class="culture-hero-section"> -->
+<?php } ?>
+
+<?php function CareerBlock2_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<?php 
+    $backgroundColor = $editor->getControlByName('BackgroundColor')->getValue();
+?>
+<section class="content-and-image-section" style="background-color: <?php echo (empty($backgroundColor) ? "#fff" : '#'.$backgroundColor) ?>;"  id="Anchor-<?php echo $editor->getId() ?>" data-anchor="Content Block" data-block-caption="<?php echo $editor->getCaption() ?>">
+    <div class="container">
+        <div style="max-width: 970px; margin: 0 auto;">
+            <div class="row">
+                <div class="col-sm-9">
+                    <div class="content fontWeightOpenSansLight">
+                        <?php echo $editor->getControlByName('Content')->getValue(); ?>
+                    </div>
+                    <div class="visible-xs"><br /><br /></div>
+                </div>
+                <div class="col-sm-3">
+                    <?php 
+                        $Image = $editor->getControlByName('Image')->getFullImage();
+                        if(empty($Image)){
+                            $Image = "assets/images/culture/logo-win.png"; 
+                        }
+                    ?>
+                    <img src="<?php echo $Image; ?>" alt="image" class="img-responsive" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End of <section class="content-and-image-section"> -->
+<?php } ?>
+
+<?php function CareerBlock3_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<?php 
+    $backgroundColor = $editor->getControlByName('BackgroundColor')->getValue();
+?>
+<section class="win-it-value-section" style="background-color: <?php echo (empty($backgroundColor) ? "#fff" : '#'.$backgroundColor) ?>;"  id="Anchor-<?php echo $editor->getId() ?>" data-anchor="Content Block" data-block-caption="<?php echo $editor->getCaption() ?>">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-4 hidden-xs" style="padding-right: 0;">
+                <img src="assets/images/culture/horizontal-dot-sm.png" alt="Horizontal Line" class="img-responsive" style="width: 100%;" />
+            </div>
+            <div class="col-sm-4  text-center" style="padding: 0;">
+                <div class="heading fontWeightOpenSansNormal">
+                    <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+                </div>
+            </div>
+            <div class="col-sm-4 hidden-xs" style="padding-left: 0;">
+                <img src="assets/images/culture/horizontal-dot-sm.png" alt="Horizontal Line" class="img-responsive" style="width: 100%;" />
+            </div>
+        </div>
+        <br />
+        <ul class="our-culture-list-box">
+            <?php 
+                $imageList = $editor->getControlByName('ImageList')->getControls();
+                if(count($imageList) > 0):
+            ?>
+            <?php foreach($imageList as $index => $entry): ?>
+            <li>
+                <div class="our-culture-item-box"> 
+                    <img src="<?php echo $entry->getControlByName('Image')->getFullImage(); ?>" alt="Culture" class="img-responsive"  />            
+                </div>
+            </li>
+            <?php endforeach;; ?>
+            <?php else: ?>
+            <li>
+                <div class="our-culture-item-box"> 
+                    <img src="assets/images/culture/culture-icon1.png" alt="Culture" class="img-responsive"  />            
+                </div>
+            </li>
+            <li>
+                <div class="our-culture-item-box"> 
+                    <img src="assets/images/culture/culture-icon2.png" alt="Culture" class="img-responsive"  />            
+                </div>
+            </li>
+            <li>
+                <div class="our-culture-item-box"> 
+                    <img src="assets/images/culture/culture-icon3.png" alt="Culture" class="img-responsive"  />            
+                </div>
+            </li>
+            <li>
+                <div class="our-culture-item-box"> 
+                    <img src="assets/images/culture/culture-icon4.png" alt="Culture" class="img-responsive"  />            
+                </div>
+            </li>
+            <li>
+                <div class="our-culture-item-box"> 
+                    <img src="assets/images/culture/culture-icon5.png" alt="Culture" class="img-responsive"  />            
+                </div>
+            </li>
+            <li>
+                <div class="our-culture-item-box"> 
+                    <img src="assets/images/culture/culture-icon6.png" alt="Culture" class="img-responsive"  />            
+                </div>
+            </li>
+            <?php endif; ?>
+        </ul>
+        <br />
+        <img src="assets/images/culture/horizontal-dot-lg.png" alt="Horizontal Line" class="img-responsive" style="width: 100%;" />
+    </div>
+</section>
+<!-- End of <section class="win-it-value-section"> -->
+<?php } ?>
+
+<?php function CareerBlock4_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<?php 
+    $backgroundColor = $editor->getControlByName('BackgroundColor')->getValue();
+?>
+<section class="single-column-content-section" style="background-color: <?php echo (empty($backgroundColor) ? "#fff" : '#'.$backgroundColor) ?>;"  id="Anchor-<?php echo $editor->getId() ?>" data-anchor="Content Block" data-block-caption="<?php echo $editor->getCaption() ?>">
+    <div class="container">
+        <div style="max-width: 970px; margin: 0 auto;">
+            <div class="content fontWeightOpenSansLight">
+                <?php echo $editor->getControlByName('Content')->getValue(); ?>                
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End of <section class="single-column-content-section"> -->
+<?php } ?>
+
+<?php function CareerBlock5_Renderer(\MediaTown\Frameworks\FrontendEditor\EditableAbstract $editor){ ?>
+<?php 
+    $backgroundColor = $editor->getControlByName('BackgroundColor')->getValue();
+?>
+<section class="culture-book-section" style="background-color: <?php echo (empty($backgroundColor) ? "#dcd087" : '#'.$backgroundColor) ?>;"  id="Anchor-<?php echo $editor->getId() ?>" data-anchor="Content Block" data-block-caption="<?php echo $editor->getCaption() ?>"> 
+    <div class="container">
+        <div class="culture-book-content-wrapper">
+            <?php 
+                $Image = $editor->getControlByName('Image')->getFullImage();
+                if(empty($Image)){
+                    $Image = "assets/images/culture/culture-book.png"; 
+                }
+            ?>
+            <img src="<?php echo $Image; ?>" alt="Culture Book" class="culture-book-image hidden-xs hidden-sm" />
+            <div class="row">
+                <div class="col-md-4"></div>
+                <div class="col-md-8">
+                    <div class="heading fontWeightOpenSansLight">
+                        <?php echo $editor->getControlByName('Heading')->getValue(); ?>
+                    </div>
+                    <div class="flip-and-footer-text-box">
+                        <div class="flip-through-design-box fontWeightOpenSansNormal" style="background-image: url(assets/images/culture/flip-through-bg.png);">
+                            <?php echo $editor->getControlByName('Note')->getValue(); ?>
+                        </div>
+                        <div class="footer-text fontWeightOpenSansLight">
+                            <?php echo $editor->getControlByName('FooterText')->getValue(); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End of <section class="culture-book-section"> -->
+<?php } ?>

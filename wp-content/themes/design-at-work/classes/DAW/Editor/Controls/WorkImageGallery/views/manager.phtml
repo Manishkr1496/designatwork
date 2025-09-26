@@ -1,0 +1,57 @@
+<button class="btn btn-default" type="button"
+        onclick="CMSPageHandler.addControl({element: this, pageId: '<?php echo  $this->getEditable()->getPage()->getId(); ?>', editableId: '<?php echo $this->getEditable()->getId() ?>', parentControlId: '<?php echo $this->getId() ?>', callback: 'addNewImage'})"
+        data-loading-text="<i class='fa fa-cog fa-spin'></i> Please wait..."
+    style="margin-bottom: 15px;"
+    >
+    <i class="fa fa-plus"></i> Add New Image
+</button>
+<?php
+    $entries = $this->getControls();
+    if(count($entries) == 0):
+?>
+<div class="text-center">
+    <span class="label label-info">No Work has been added</span>
+</div>
+<?php else: ?>
+<style scoped="">
+    #listControl li{
+        width: 32.9%;
+        display: inline-block;
+        vertical-align: top;
+    }
+    #listControl li .thumbnail img{
+        display: block;
+        display: block;
+        width: 100%;
+        height: 150px;
+        background-position: top center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+</style>
+<ul style="margin: 0px; padding: 0px;" id="listControl" >
+    <?php foreach($entries as $index => $entry): ?>
+        <li>
+            <input type="hidden" name="corder1[]" value="<?php echo $index ?>" /> 
+            <div class="thumbnail">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="background-image: url(<?php echo $entry->getControlByName('Image')->getFullImage(); ?>);" />
+                <hr />
+                <button class="btn btn-xs btn-default" type="button" data-loading-text="<i class='fa fa-cog fa-spin'></i>"
+                        onclick="CMSPageHandler.editControl({element: this, pageId: '<?php echo $this->getEditable()->getPage()->getId(); ?>', editableId: '<?php echo $this->getEditable()->getId() ?>', controlId: '<?php echo $entry->getId() ?>' })"
+                >
+                    <i class="fa fa-edit"></i> Edit
+                </button>
+                <button class="btn btn-xs btn-danger" type="button" data-loading-text="<i class='fa fa-cog fa-spin'></i>"
+                        onclick="CMSPageHandler.deleteControl({element: this, pageId: '<?php echo $this->getEditable()->getPage()->getId(); ?>', editableId: '<?php echo $this->getEditable()->getId() ?>', controlId: '<?php echo $entry->getId() ?>' })"
+                    >
+                    <i class="fa fa-times"></i> Delete
+                </button>
+            </div>
+        </li>
+    <?php endforeach; ?>
+</ul>
+<script>
+   $('#listControl').sortable();
+</script>
+
+<?php endif; ?>

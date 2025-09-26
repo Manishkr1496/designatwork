@@ -1,0 +1,73 @@
+<!------ CMSControlLink - id: <?php echo $this->id ?>, name: <?php echo $this->name ?> ---------->
+<div class="input-group">
+    <span class="input-group-addon"><tt>Type:&nbsp;&nbsp;&nbsp;</tt></span>
+    <select class="form-control" name="<?php echo $this->name ?>[_linkType]">
+        <option value="url" <?php echo ($this->_linkType == 'url' ? 'selected=""' : '') ?>>Link to URL</option>
+        <option value="anchor" <?php echo ($this->_linkType == 'anchor' ? 'selected=""' : '') ?>>Link to an anchor on page</option>
+        <option value="modal" <?php echo ($this->_linkType == 'modal' ? 'selected=""' : '') ?>>Link to Modal</option>
+        <option value="hubcta" <?php echo ($this->_linkType == 'hubcta' ? 'selected=""' : '') ?>>Link to Hubspot CTA</option>
+    </select>
+</div>
+<div class="group-control-wrapper linkTypeURL" <?php if($this->_linkType != 'url'): ?>style="display: none;"<?php endif; ?>>
+    <div class="input-group">
+        <span class="input-group-addon"><tt>URL:&nbsp;&nbsp;&nbsp;&nbsp;</tt></span>
+        <input type="text" class="form-control" name="<?php echo $this->name ?>[_linkURL]" placeholder="Must start with http:// | https://" value="<?php echo $this->_linkURL ?>" />
+    </div>
+</div>
+<div class="group-control-wrapper linkTypeAnchor"  <?php if($this->_linkType != 'anchor'): ?>style="display: none;"<?php endif; ?>>
+    <div class="input-group">
+        <span class="input-group-addon"><tt>Anchor:&nbsp;</tt></span>
+        <select class="form-control" name="<?php echo $this->name ?>[_linkAnchor]" data-selected-anchor="<?php echo $this->_linkAnchor ?>"></select>
+    </div>
+</div>
+<div class="group-control-wrapper linkTypeModal" <?php if($this->_linkType != 'modal'): ?>style="display: none;"<?php endif; ?>>
+    <div class="input-group">
+        <span class="input-group-addon"><tt>Modal:&nbsp;&nbsp;</tt></span>
+        <select class="form-control" name="<?php echo $this->name ?>[_linkModal]" data-selected-modal="<?php echo $this->_linkModal ?>"></select>
+    </div>
+</div>
+<div class="group-control-wrapper linkTypeHubspotCTA" <?php if($this->_linkType != 'hubcta'): ?>style="display: none;"<?php endif; ?>>
+    <div class="input-group">
+        <span class="input-group-addon"><tt>CTA GUID:</tt></span>
+        <input type="text" class="form-control" name="<?php echo $this->name ?>[_linkHubspotCTA]" placeholder="Hubspot CTA GUID" value="<?php echo $this->_linkHubspotCTA ?>">
+    </div>
+</div>
+<div class="group-control-wrapper linkCaption" <?php if($this->_linkType == 'modal' || $this->_linkType == 'hubcta'): ?>style="display: none;"<?php endif; ?>>
+    <div class="input-group">
+        <span class="input-group-addon"><tt>Caption:</tt></span>
+        <input type="text" class="form-control" name="<?php echo $this->name ?>[_linkCaption]" value="<?php echo $this->_linkCaption ?>" />
+    </div>
+</div>
+<div class="group-control-wrapper linkTarget" <?php if(in_array($this->_linkType, array('anchor', 'modal', 'hubcta'))): ?>style="display: none;"<?php endif; ?>>
+    <div class="input-group">
+        <span class="input-group-addon"><tt>Target:&nbsp;</tt></span>
+        <select class="form-control" name="<?php echo $this->name ?>[_linkTarget]">
+            <option value="_self" <?php echo ($this->_linkTarget == '_self' ? 'selected=""' : '') ?>>Open in same tab/window</option>
+            <option value="_blank" <?php echo ($this->_linkTarget == '_blank' ? 'selected=""' : '') ?>>Open in new tab/window</option>
+        </select>
+    </div>
+</div>
+<script>
+    $('[data-anchor]').each(function(i, e){
+        $('select[name="<?php echo $this->name ?>[_linkAnchor]"]').append('<option value="#' + $(e).attr('id') + '">' + $(e).attr('data-anchor') + ' ( Block: ' + $(e).attr('data-block-caption') + ' ) </option>');
+    });
+    $('select[name="<?php echo $this->name ?>[_linkAnchor]"]').val($('select[name="<?php echo $this->name ?>[_linkAnchor]"]').attr('data-selected-anchor'));
+    $('[data-modal-manager]').each(function(i, e){
+        $('select[name="<?php echo $this->name ?>[_linkModal]"]').append('<option value="' + $(e).attr('id') + '">' + $(e).attr('data-modal-manager') + '</option>');
+    });
+    $('select[name="<?php echo $this->name ?>[_linkType]"]').change(function(){
+        $(this).closest('div.form-group').find('.group-control-wrapper').slideUp();
+        if($(this).val() == 'url'){
+            $(this).closest('div.form-group').find('div.linkTypeURL').slideDown();
+            $(this).closest('div.form-group').find('div.linkCaption').slideDown();
+            $(this).closest('div.form-group').find('div.linkTarget').slideDown();
+        }else if($(this).val() == 'anchor'){
+            $(this).closest('div.form-group').find('div.linkTypeAnchor').slideDown();
+            $(this).closest('div.form-group').find('div.linkCaption').slideDown();
+        }else if($(this).val() == 'modal'){
+            $(this).closest('div.form-group').find('div.linkTypeModal').slideDown();
+        }else if($(this).val() == 'hubcta'){
+            $(this).closest('div.form-group').find('div.linkTypeHubspotCTA').slideDown();
+        }
+    });
+</script>

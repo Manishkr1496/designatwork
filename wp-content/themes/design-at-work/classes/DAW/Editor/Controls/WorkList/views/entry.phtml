@@ -1,0 +1,14 @@
+<form class="form" method="post" onsubmit="return false">
+    <div class="form-group">
+        <label class="control-label">Image:</label>
+        <?php echo $this->getControlByName("Image")->render() ?>
+    </div>
+    <?php if(empty($this->getControlByName("Image")->getFullImage())): ?>
+        <span>After adding the image then you can add slide image.</span>
+    <?php endif; ?>
+    <?php //if(!empty($this->getControlByName("Image")->getFullImage())): ?>
+        <div class="form-group">
+            <?php echo $this->getControlByName("SlideList")->render() ?>
+        </div>
+    <?php //endif; ?>
+</form>

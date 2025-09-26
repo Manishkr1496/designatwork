@@ -1,0 +1,13 @@
+{
+  "autoload": {
+    "psr-4":{
+      "MediaTown\\": "lib/MediaTown",
+      "DAW\\": "classes/DAW"
+    }
+  },
+  "require": {
+    "myclabs/deep-copy": "^1.7",
+    "guzzlehttp/guzzle": "^6.3",
+    "swiftmailer/swiftmailer": "^5.4"
+  }
+}

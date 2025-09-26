@@ -1,0 +1,180 @@
+<?php
+
+use MediaTown\Frameworks\FrontendEditor\AnonPage;
+use MediaTown\Frameworks\FrontendEditor\AnonEditable;
+use MediaTown\Frameworks\FrontendEditor\EditableAbstract;
+
+add_action("wp_head", function(){ ?>
+    <link rel="stylesheet" type="text/css" href="assets/css/work.css?<?php echo uniqid('Work_') ?>" />
+<?php
+});
+AnonPage::initialize('SingleWork', 'SingleWork');
+$singlePageInstance = AnonPage::get('SingleWork');
+$pageName = uniqid('WorkPage-');
+AnonPage::initialize($pageName, $pageName);
+$pageInstance = AnonPage::get($pageName);
+get_header();
+the_post();
+?>
+<div class="body">
+
+    <?php AnonEditable::initialize('Hero', $singlePageInstance, function(EditableAbstract $editor){
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("Background"))
+            ->setCaption("Edit Background:");
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\InlineEditor("Header"))
+            ->setOriginalValue('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer ac egestas nunc. Quisque lectus magna, pellentesque id commodo vel, varius euismod tellus.');
+        $editor->enableInlineEditor()->refreshPageOnEdit();
+    })->renderEditable(function(EditableAbstract $editor){ ?>
+    <section class="work-inner-hero-section">
+        <div class="work-inner-hero-section-back setBackground"
+             style="background-image: url(<?php echo (empty($editor->getControlByName("Background")->getFullImage()) ? "assets/images/work/work-inner-hero-section-back.jpg" : $editor->getControlByName("Background")->getFullImage()) ?>);">
+            <div class="container">
+                <div class="work-inner-hero-section-content-wrapper">
+                    <div class="work-inner-hero-content-box">
+                        <div class="desc fontWeightOpenSansLight" style="max-width: 800px; margin: 0 auto;">
+                              <?php echo $editor->getControlByName("Header")->getValue(); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End of <section class="work-inner-hero-section"> -->
+    <?php }); ?>
+
+    <?php AnonEditable::initialize("IntroBlock", $pageInstance, function(EditableAbstract $editor){
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\InlineEditor("Header"))
+            ->setOriginalValue('APE');
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\InlineEditor("Content"))
+            ->setOriginalValue('
+                Maecenas sagittis leo vitae nulla bibendum pharetra. Vivamus eget scelerisque felis. Morbi ut tellus eu felis ullamcorper 
+                suscipit. Duis ultricies sem nec arcu bibendum consequat. Sed consequat neque lorem, vel fermentum tortor elementum vitae. 
+                Nullam eleifend lectus a dictum mollis. Vestibulum pulvinar ex quis risus viverra, ut finibus enim blandit. Donec in felis 
+                consequat, dignissim mauris sit amet, lobortis felis. Nullam vitae purus blandit, malesuada mi vitae, mattis magna.
+            ');
+        $editor->enableInlineEditor()->refreshPageOnEdit();
+    })->renderEditable(function(EditableAbstract $editor){ ?>
+    <section class="single-column-content-section">
+        <div class="container">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div class="heading fontWeightOpenSansBold">
+                    <?php echo $editor->getControlByName("Header")->getValue(); ?>
+                </div>
+                <div class="desc fontWeightOpenSansLight">
+                    <?php echo $editor->getControlByName("Content")->getValue(); ?>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End of <section class="single-column-content-section"> -->
+    <?php }); ?>
+
+    <?php AnonEditable::initialize("ContentBlock1", $pageInstance, function(EditableAbstract $editor){
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("LeftImage"))
+            ->setCaption("Edit Left Image:");
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("RightImage"))
+            ->setCaption("Edit Right Image:");
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\Textbox("SiteLink"))
+            ->setCaption("Edit Site URL: <small>( must start with http:// | https:// )</small>");
+        $editor->refreshPageOnEdit()->enableInlineEditor();
+    })->renderEditable(function(EditableAbstract $editor){ ?>
+    <section class="two-column-project-image-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-7">
+                    <img alt="Project Image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="img-responsive setBackground project-image-box"
+                         style="background-image: url(<?php echo (empty($editor->getControlByName("LeftImage")->getFullImage()) ? "assets/images/work/image1.jpg" : $editor->getControlByName("LeftImage")->getFullImage()) ?>);" />
+                    <div class="visible-xs"><br /><br /></div>
+                </div>
+                <div class="col-sm-5">
+                    <div class="project-image-box setBackground"
+                         style="background-image: url(<?php echo (empty($editor->getControlByName("RightImage")->getFullImage()) ? "assets/images/work/image2.jpg" : $editor->getControlByName("RightImage")->getFullImage()) ?>);">
+                        <?php if(!empty($editor->getControlByName("SiteLink")->getValue())): ?>
+                        <a href="<?php echo $editor->getControlByName("SiteLink")->getValue() ?>" class="view-site-btn">
+                            <img src="assets/images/work/btn-view-site.png" alt="View" class="img-responsive" />
+                        </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End of <section class="two-column-project-image-section"> -->
+    <?php }); ?>
+
+    <?php AnonEditable::initialize("ContentBlock2", $pageInstance, function(EditableAbstract $editor){
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\InlineEditor("Content"))
+            ->setOriginalValue('Fusce semper, mauris in scelerisque suscipit, nunc mauris porta est, eget mattis arcu dui id nulla. Aliquam faucibus tortor felis, a mattis nunc ultrices at. Nunc feugiat sem et enim vehicula, vitae elementum leo facilisis. In et dui et purus molestie convallis vitae in augue. Nam mauris leo, porttitor gravida dui in, ullamcorper fermentum tortor. Curabitur id elit non erat posuere euismod at ac massa. Donec suscipit lorem sed felis hendrerit iaculis. Pellentesque quis diam et tortor luctus euismod. Proin suscipit magna neque, nec viverra turpis luctus ut. Ut fringilla blandit felis vitae efficitur.');
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("Image"))
+            ->setCaption("Edit Image:");
+        $editor->refreshPageOnEdit()->enableInlineEditor();
+    })->renderEditable(function(EditableAbstract $editor){ ?>
+    <section class="work-brand-section">
+        <div class="container">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div class="col-sm-7">
+                    <div class="desc fontWeightOpenSansLight">
+                        <?php echo $editor->getControlByName("Content")->getValue(); ?>
+                    </div>
+                    <div class="visible-xs"><br /><br /></div>
+                </div>
+                <div class="col-sm-5">
+                    <img src="<?php echo (empty($editor->getControlByName("Image")->getFullImage()) ? "assets/images/work/image5.jpg" : $editor->getControlByName("Image")->getFullImage()) ?>" alt="Brand" class="img-responsive" style="margin: 0 auto;" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End of <section class="work-brand-section"> -->
+    <?php }); ?>
+
+    <?php AnonEditable::initialize('ContentBlock3', $pageInstance, function(EditableAbstract $editor){
+        $editor->addControl(new \MediaTown\Frameworks\FrontendEditor\Controls\ImageUploader("Image"))
+            ->setCaption("Edit Image:");
+        $editor->refreshPageOnEdit()->enableInlineEditor();
+    })->renderEditable(function(EditableAbstract $editor){ ?>
+    <section class="single-column-image-section">
+        <div class="container">
+            <div style="max-width: 930px; margin: 0 auto;">
+                <img src="<?php echo (empty($editor->getControlByName("Image")->getFullImage()) ? "assets/images/work/image3.jpg" : $editor->getControlByName("Image")->getFullImage()) ?>" alt=image" class="img-responsive" />
+            </div>
+        </div>
+    </section>
+    <?php }); ?>
+
+    <br />
+
+    <section>
+        <div class="container">
+            <?php 
+                $pLink = get_previous_post_id(get_the_ID());
+                $nLink = get_next_post_id(get_the_ID());
+            ?>
+            <div style="max-width: 930px; margin: 0 auto;">
+                <div class="row">
+                    <div class="col-xs-3 col-sm-2" style="padding-right: 0;">
+                        <?php if($pLink !== 0): ?>
+                        <a href="<?php echo get_permalink($pLink); ?>">
+                            <img src="assets/images/work/privious-project-btn.png" alt="previous" class="img-responsive" />
+                        </a>
+                        <?php endif; ?>
+                    </div>
+                    <div class="col-xs-6 col-sm-8" style="padding: 0;">
+                        <img src="assets/images/work/nav-separator-image.png" alt="previous" class="img-responsive" style="width: 100%; margin-top: 4px;" />
+                    </div>
+                    <div class="col-xs-3 col-sm-2" style="padding-left: 0;">
+                        <?php if($nLink !== 0): ?>
+                        <a href="<?php echo get_permalink($nLink); ?>">
+                            <img src="assets/images/work/next-project-btn.png" alt="previous" class="img-responsive" />
+                        </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br /><br />
+    </section>
+    <!-- End of <section class="single-column-image-section"> -->
+    
+</div>
+<!-- End of <div class="body"> -->
+<?php require_once "footer.php"; ?>                                                          

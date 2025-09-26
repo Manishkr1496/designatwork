@@ -1,0 +1,34 @@
+<?php if(count($this->blogResult) > 0): ?>
+    <?php foreach($this->blogResult as $index => $pid): ?>
+    <li>
+        <div class="blog-item-box">
+            <div class="row">
+                <div class="col-sm-5">
+                    <?php if(has_post_thumbnail($pid)): ?>
+                    <a href="<?php echo get_post_permalink($pid); ?>">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Blog Image" class="img-responsive setBackground blog-image" style="background-image: url(<?php echo wp_get_attachment_image_url(get_post_thumbnail_id($pid), 'full'); ?>);" />
+                    </a>
+                    <?php else: ?>
+                    <a href="<?php echo get_post_permalink($pid); ?>">
+                        <div class="blog-image" style="background-color: #ccc;"></div>
+                    </a>
+                    <?php endif; ?>
+                </div>
+                <div class="col-sm-7">
+                    <a href="<?php echo get_post_permalink($pid); ?>" class="title fontWeightOpenSansBold">
+                        <?php echo get_post_field('post_title', $pid) ?>
+                    </a>
+                    <div class="desc fontWeightOpenSansLight">
+                        <?php
+                            $content = strip_tags(get_post_field('post_content', $pid));
+                            $content = (strlen($content) > 370 ? substr($content, 0, 370).'...' : $content);
+                            echo $content;
+                        ?>
+                    </div>
+                    <a href="<?php echo get_post_permalink($pid); ?>" class="read-more-link fontWeightOpenSansBold">READ MORE <img src="assets/images/team/member-next.png" alt="Arrow" /></a>
+                </div>
+            </div>
+        </div>
+    </li>
+    <?php endforeach; ?>
+<?php endif; ?>

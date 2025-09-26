@@ -1,0 +1,985 @@
+/*Design At Wrok Pages CSSs*/
+
+/*Home Page CSSs*/
+.home-page .home-hero-section{
+    width: 100%;
+}
+.home-page .home-hero-section-back{
+    height: 1050px;
+}
+.home-page .hero-baby-image-box{
+    max-width: 1570px;
+    margin: 0 auto;
+    height: 1050px;
+    background-position: top 200px right 100px;
+    background-repeat: no-repeat;
+}
+.home-page .hero-content-box-wrapper{
+    width: 100%;
+    height: 1050px;
+    /*position: relative;*/
+}
+.home-page .hero-content-box{
+    position: absolute;
+    left: 0;
+    bottom:  55%;
+}
+.home-page .grow-your-bady-box{
+    /*width: 100%;*/
+    position: absolute;
+    left: 0;
+    bottom:  15%;
+}
+.home-page .grow-your-bady-box .heading{
+    font-size: 29.21px;
+    color: #ccbf82;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.home-page .go-to-bottom{
+    display: inline-block;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.home-page .two-column-content-section{
+    width: 100%;
+    padding-top: 100px;
+    padding-bottom: 50px;
+}
+.home-page .two-column-content-section .left-column-content{
+    font-size: 29.21px;
+    color: #3f2b56;
+    line-height: 1.4em;
+}
+.home-page .two-column-content-section .right-column-content{
+    font-size: 18.59px;
+    color: #3f2b56;
+    line-height: 1.5em;
+}
+.home-page .see-what-can-we-do-btn{
+    width: 200px;
+    height: 46px;
+    color: #00919e;
+    background-color: #fff;
+    font-size: 16px;
+    border-color: #00919e;
+    border-radius: 0;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+.home-page .see-what-can-we-do-btn:hover,
+.home-page .see-what-can-we-do-btn:active,
+.home-page .see-what-can-we-do-btn:focus{
+    color: #00919e;
+    background-color: #fff;
+}
+.home-page .home-cta-list-section{
+    width: 100%;
+    padding-top: 25px;
+    padding-bottom: 40px; 
+}
+.home-page .home-cta-list-section .container{
+    max-width: 1296px;
+    width: auto;
+    margin: 0 auto;
+}
+.home-page .home-cta-list-section .cta-image-box{
+    height: 366px;
+}
+.home-page .work-info-item-box{
+    display: block;
+    height: 366px;
+    margin: 7px;
+    position: relative;
+    overflow: hidden;
+}
+.home-page .work-info-item-box .bg-green{
+    background-color: rgba(0, 145, 158, 0.95);
+}
+.home-page .work-info-item-box .bg-orange{
+    background-color: rgba(180, 83, 64, 0.95);
+}
+.home-page .work-info-item-box .bg-purple{
+    background-color: rgba(63, 43, 86, 0.95);
+}
+.home-page .work-info-item-box .info-box{
+    position: absolute;
+    padding: 20px;
+    color: #fff;
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.7s ease;
+}
+.home-page .work-info-item-box .slide-right{
+    right: -1000px;
+    height: 100%;
+    width: 40%;
+    top: 0;
+}
+.home-page .work-info-item-box:hover .slide-right{
+    right: 0;
+}
+.home-page .work-info-item-box .slide-left{
+    left: -1000px;
+    height: 100%;
+    width: 40%;
+    top: 0;
+}
+.home-page .work-info-item-box:hover .slide-left{
+    left: 0;
+}
+.home-page .work-info-item-box .slide-top{
+    top: -1000px;
+    height: 60%;
+    width: 100%;
+    left: 0;
+    right: 0;
+}
+.home-page .work-info-item-box:hover .slide-top{
+    top: 0;
+}
+.home-page .work-info-item-box .slide-bottom{
+    bottom: -1000px;
+    height: 60%;
+    width: 100%;
+    left: 0;
+    right: 0;
+}
+.home-page .work-info-item-box:hover .slide-bottom{
+    bottom: 0;
+}
+
+.home-page .get-started-section{
+    width: 100%;
+    padding-top: 70px;
+    padding-bottom: 70px;
+    text-align: center;
+}
+.home-page .get-started-section .heading{
+    font-size: 39.84px;
+    color: #50456d;
+}
+.home-page .get-started-section .contact-us-btn{
+    width: 200px;
+    height: 45px;
+    background-color: #fff;
+    border-color: #00919e;
+    font-size: 16px;
+    color: #00919e;
+    padding-top: 11px;   
+}
+.home-page .get-started-section .contact-us-btn:hover,
+.home-page .get-started-section .contact-us-btn:active,
+.home-page .get-started-section .contact-us-btn:focus{
+    color: #00919e;
+}
+
+.home-page .grow-your-baby-section{
+    width: 100%;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    background-color: #00929f;
+}
+.home-page .grow-your-baby-section .container{
+    max-width: 1296px;
+    width: auto;
+    margin: 0 auto;
+    height: 235px;
+    position: relative;
+}
+.home-page .grow-your-baby-section .container .baby-image{
+    position: absolute;
+    right: 0;
+    top: -33px;
+}
+.home-page .grow-your-baby-section .heading{
+    font-size: 31.87px;
+    color: #3f2b56;
+}
+.home-page .grow-baby-item-box{
+    text-align: center;
+}
+.home-page .grow-baby-item-box a{
+    color: #fff;
+}
+.home-page .grow-baby-item-box a:hover,
+.home-page .grow-baby-item-box a:active,
+.home-page .grow-baby-item-box a:focus{
+    color: #fff;
+    cursor: pointer;
+}
+.home-page .grow-baby-item-box .title{
+    font-size: 15px;
+    color: #fff;
+    line-height: 1.1em;
+    margin-top: -15px;
+}
+.home-page .note-container{
+    width: 581px;
+    height: 45px;
+    background-repeat: no-repeat;
+    font-size: 12px;
+    color: #fff;
+    position: absolute;
+    right: 170px;
+    bottom: -12px;
+    padding: 15px 15px 6px 35px;
+}
+.home-page .note-container span{
+    color: #3f2b56;
+}
+
+
+/*How to do it page CSSs*/
+.how-we-do-it-page .how-we-do-it-hero-section{
+    width: 100%;
+}
+.how-we-do-it-page .how-we-do-it-hero-section-back{
+    height: 545px;
+}
+.how-we-do-it-page .how-we-do-it-hero-content-wrapper{
+    width: 100%;
+    height: 545px;
+    position: relative;
+}
+.how-we-do-it-page .how-we-do-it-hero-content-box{
+    position: absolute;
+    bottom: 14%;
+    left: 0;
+    right: 0;
+}
+.how-we-do-it-page .how-we-do-it-hero-content-box .heading{
+    font-size: 80px;
+    color: #fff;
+    text-transform: uppercase;
+}
+.how-we-do-it-page .how-we-do-it-hero-content-box .desc{
+    font-size: 24px;
+    color: #fff;
+    line-height: 1.4em;
+    padding-top: 15px;
+    max-width: 970px;
+    margin: 0 auto;
+}
+
+.how-we-do-it-page .single-column-content-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 40px;
+}
+.how-we-do-it-page .single-column-content-section .content-box{
+    font-size: 17px;
+    color: #3f2b56;
+    line-height: 1.5em;
+}
+
+.how-we-do-it-page .marketing-department-section{
+    width: 100%;
+    padding-top: 20px;
+}
+.how-we-do-it-page .marketing-department-section .heading{
+    font-size: 30px;
+    color: #3f2b56;
+    line-height: 1.4em;
+    text-align: center;
+}
+.how-we-do-it-page .marketing-department-list-box-wrapper{
+    width: 100%;
+    padding-top: 30px;
+    padding-bottom: 50px;
+    background-color: #00929f;
+}
+.how-we-do-it-page .marketing-department-list-box{
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+.how-we-do-it-page .marketing-department-list-box > li{
+    display: inline-block;
+    width: 24.5%;
+    vertical-align: middle;
+}
+.how-we-do-it-page .marketing-department-item-box{
+    margin: 7px;
+    position: relative;
+    z-index: 5;
+}
+.how-we-do-it-page .marketing-department-item-box .title{
+    font-size: 14px;
+    color: #fff;
+    text-transform: uppercase;
+    padding-top: 8px;
+}
+.how-we-do-it-page .horizontal-line-img{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 40%;
+    z-index: 4;
+}
+
+
+.how-we-do-it-page .lets-talk-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    text-align: center;
+}
+.how-we-do-it-page .lets-talk-section .heading{
+    font-size: 30px;
+    color: #50456d;
+    text-transform: uppercase;
+}
+.how-we-do-it-page .lets-talk-section .sub-heading{
+    font-size: 14px;
+    color: #3f2b56;
+}
+.how-we-do-it-page .lets-talk-about-it-btn{
+    width: 180px;
+    height: 45px;
+    font-size: 14px;
+    color: #00919e;
+    background-color: #fff;
+    border-color: #00919e;
+    padding-top: 12px;
+    border-radius: 0;
+}
+.how-we-do-it-page .lets-talk-about-it-btn:hover,
+.how-we-do-it-page .lets-talk-about-it-btn:active,
+.how-we-do-it-page .lets-talk-about-it-btn:focus{
+    color: #00919e;
+}
+
+
+/*Servoce Page CSSs*/
+.page-services .service-hero-section{
+    width: 100%;    
+}
+.page-services .service-hero-section-back{
+    height: 542px;
+}
+.page-services .service-hero-section-content-wrapper{
+    width: 100%;
+    height: 542px;
+    position: relative;
+}
+.page-services .service-hero-content-box{
+    width: 100%;
+    position: absolute;
+    bottom: 15%;
+    text-align: center;
+}
+.page-services .service-hero-content-box .heading{
+    /*font-size: 80px;*/
+    font-size: 68px;
+    color: #fff;
+    text-transform: uppercase;
+}
+.page-services .service-hero-content-box .desc{
+    /*font-size: 29.21px;*/
+    font-size: 22.21px;
+    color: #fff;
+    line-height: 1.4em;
+}
+
+.page-services .about-service-section{
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+.page-services .about-service-section .heading{
+    font-size: 18.59px;
+    color: #3f2b56;
+    text-transform: uppercase;
+}
+.page-services .about-service-section .heading .media-body{
+    padding-top: 14px;
+}
+.page-services .about-service-section .content{
+    font-size: 18px;
+    color: #3f2b56;
+    line-height: 1.5em;
+}
+.page-services .about-service-section .content span{
+    color: #00929f;
+    font-weight: bold;
+}
+.page-services .industries-list-box{
+    margin: 0;
+    padding-left: 15px;
+}
+.page-services .industries-list-box li{
+    font-size: 10px;
+    color: #3f2b56;
+    padding-bottom: 5px;
+}
+.page-services .industries-list-box li span{
+    font-size: 18px;
+    color: #3f2b56;
+}
+.page-services .other-services-section{
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 20px;
+    background-color: #00929F;
+}
+.page-services .other-services-list-box{
+    margin: 0;
+    padding: 0;
+}
+.page-services .other-services-list-box li{
+    display: block;
+    padding-bottom: 15px;
+    font-size: 18px;
+    color: #fff;
+    line-height: 1em;
+}
+.page-services .other-services-list-box li span{
+    font-size: 20px;
+    color: #3f2b56;
+    display: block;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+.page-services .lets-connect-section{
+    width: 100%;
+    padding-top: 60px;
+    padding-bottom: 70px;
+}
+.page-services .lets-connect-section .heading{
+    font-size: 30px;
+    color: #50456d;
+    text-transform: uppercase;
+}
+.page-services .lets-connect-section .heading span{
+    color: #00929f;
+}
+.page-services .lets-connect-section .contact-us-btn{
+    width: 180px;
+    height: 45px;
+    background-color: #fff;
+    border-color: #00919e;
+    padding-top: 12px;
+    border-radius: 0;
+    color: #00919e;
+    font-size: 14px;
+}
+.page-services .lets-connect-section .contact-us-btn:hover,
+.page-services .lets-connect-section .contact-us-btn:active,
+.page-services .lets-connect-section .contact-us-btn:focus{
+    color: #00919e;
+}
+
+/*Culture Page CSSs*/
+.culture-page .culture-hero-section{
+    width: 100%;    
+}
+.culture-page .culture-hero-section-back{
+    height: 371px;
+}
+.culture-page .culture-hero-section-content-wrapper{
+    width: 100%;
+    height: 371px;
+    position: relative;
+}
+.culture-page .culture-hero-content-box{
+    width: 100%;
+    position: absolute;
+    bottom: 17%;
+    text-align: center;
+}
+.culture-page .culture-hero-content-box .heading{
+    font-size: 21px;
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1em;
+}
+.culture-page .culture-hero-content-box .sub-heading{
+    font-size: 80px;
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1em;
+}
+
+.culture-page .content-and-image-section{
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 30px;
+}
+.culture-page .content-and-image-section .content{
+    font-size: 16px;
+    color: #3f2b56;
+    line-height: 1.6em;
+}
+
+.culture-page .win-it-value-section{
+    width: 100%;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+.culture-page .win-it-value-section .heading{
+    font-size: 14px;
+    color: #3f2b56;
+    letter-spacing: 5px;
+}
+.culture-page .our-culture-list-box{
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+.culture-page .our-culture-list-box li{
+    display: inline-block;
+    width: 16.2%;
+    vertical-align: middle;
+}
+.culture-page .our-culture-item-box{
+    margin: 7px;
+}
+
+.culture-page .single-column-content-section{
+    width: 100%;
+    padding-top: 10px;
+    padding-bottom: 100px;
+}
+.culture-page .single-column-content-section .content{
+    font-size: 16px;
+    color: #3f2b56;
+    line-height: 1.5em;
+}
+
+.culture-page .culture-book-section{
+    width: 100%;
+    padding-top: 40px;
+    background-color: #dcd087;
+}
+.culture-page .culture-book-content-wrapper{
+    width: 100%;
+    height: 180px;
+    position: relative;
+}
+.culture-page .flip-and-footer-text-box{
+    max-width: 407px; 
+    padding-left: 70px;
+}
+.culture-page .culture-book-image{
+    position: absolute;
+    left: 0;
+    bottom: 0px;
+}
+.culture-page .culture-book-section .heading{
+    font-size: 39px;
+    color: #3f2b56;
+    padding-bottom: 5px;
+}
+
+.culture-page .flip-through-design-box{
+    height: 40px;
+    padding: 12px 10px 5px 15px;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    color: #fff;
+    font-size: 12px;
+}
+.culture-page .culture-book-section .footer-text{
+    font-size: 14px;
+    color: #3f2b56;
+    padding-left: 15px;
+}
+
+/*Contact Us page CSSs*/
+.contact-page .contact-hero-section{
+    width: 100%;    
+}
+.contact-page .contact-hero-section-back{
+    height: 376px;
+}
+.contact-page .contact-hero-section-content-wrapper{
+    width: 100%;
+    height: 376px;
+    position: relative;
+}
+.contact-page .contact-hero-content-box{
+    width: 100%;
+    position: absolute;
+    bottom: 17%;
+    text-align: center;
+}
+.contact-page .contact-hero-content-box .heading{
+    font-size: 68px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.contact-page .contact-details-section{
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 50px;
+}
+.contact-page .contact-details-section .details{
+    font-size: 16px;
+    color: #3f2b56;
+    line-height: 1.5em;
+    padding-bottom: 10px;
+}
+.contact-page .contact-details-section .heading{
+    color:  #3f2b56;
+    font-size: 28px;
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    padding-top: 5px;
+}
+
+.contact-page .contact-form-wrapper{
+    max-width: 500px;
+}
+.contact-page .contact-form-wrapper .form-control{
+    font-size: 16px;
+    color: #3f2b56;
+    height: 40px;
+    background-color: #ebe9ee;
+    border-radius: 0;
+}
+.contact-page .contact-form-wrapper  input::-webkit-input-placeholder {
+    color: #3f2b56 !important;
+}
+ 
+.contact-page .contact-form-wrapper  input:-moz-placeholder { /* Firefox 18- */
+    color: #3f2b56 !important;  
+}
+ 
+.contact-page .contact-form-wrapper  input::-moz-placeholder {  /* Firefox 19+ */
+    color: #3f2b56 !important;
+}
+ 
+.contact-page .contact-form-wrapper  input:-ms-input-placeholder {  
+    color: #3f2b56 !important;
+}
+.contact-page .contact-form-wrapper  textarea::-webkit-input-placeholder {
+    color: #3f2b56 !important;
+}
+ 
+.contact-page .contact-form-wrapper  textarea:-moz-placeholder { /* Firefox 18- */
+    color: #3f2b56 !important;
+}
+ 
+.contact-page .contact-form-wrapper  textarea::-moz-placeholder {  /* Firefox 19+ */
+    color: #3f2b56 !important;
+}
+ 
+.contact-page .contact-form-wrapper  textarea:-ms-input-placeholder {  
+    color: #3f2b56 !important;
+}
+.contact-page .contact-form-submit-btn{
+    width: 150px;
+    height: 40px;
+    background-color: #fff;
+    border-radius: 0;
+    border-color: #00919e;
+    font-size: 14px;
+    color: #00919e;
+}
+.contact-page .contact-form-submit-btn:hover,
+.contact-page .contact-form-submit-btn:active,
+.contact-page .contact-form-submit-btn:focus{
+    color: #00919e;
+}
+.contact-page .ct-blue, .checkbox-blue.checkbox.checked .second-icon, .checkbox-blue.checkbox.checked, .radio-blue.radio.checked .second-icon, .radio-blue.radio.checked{
+    color: #00919e;
+}
+
+.contact-page .contact-details-box .title{
+    font-size: 16px;
+    color: #00929f;
+    padding-bottom: 5px;
+    text-transform: uppercase;
+}
+.contact-page .contact-details-box .desc{
+    font-size: 16px;
+    color: #3f2b56;
+    line-height: 1.6em;
+}
+.contact-page .contact-details-box .desc span{
+    color: #00929f;
+}
+
+.contact-page .contact-us-map-section{
+    width: 100%;
+}
+.contact-page .contact-us-map-section-back{
+    height: 577px;
+}
+
+
+
+
+
+
+@media(max-width: 767px){
+    /*Home Page CSSs*/
+    .home-page .hero-baby-image-box{
+        background-image: none!important;
+    }
+    .home-page .home-hero-section-back{
+        height: 500px;
+    }
+    .home-page .hero-baby-image-box{
+        height: 500px;
+    }
+    .home-page .hero-content-box-wrapper{
+        height: 500px;
+    }
+    .home-page .grow-your-bady-box .heading{
+        font-size: 15px;
+    }
+    .home-page .hero-content-box{
+        bottom: 62%;
+    }
+    #bannerCarousel .item, .home-hero-section-back{
+        height: 529px!important;
+    }
+    .home-page .hero-content-box p{
+        font-size: 24px!important;
+        line-height: 1em!important;
+    }
+    .home-page .grow-your-bady-box{
+        bottom: 7%;
+    }
+    
+    .home-page .work-info-item-box{
+        height: auto;
+    }
+    .home-page .work-info-item-box .info-box{
+        width: 100%;
+        position: static;
+        display: block;
+        margin-bottom: 20px;
+    }
+    
+    .home-page .two-column-content-section{
+        padding-top: 40px;
+        padding-bottom: 30px;
+    }
+    .home-page .two-column-content-section .left-column-content{
+        font-size: 18px;
+    }
+    .home-page .two-column-content-section .right-column-content{
+        font-size: 15px;
+    }
+    
+    .home-page .home-cta-list-section .cta-image-box{
+        margin: 0;
+        height: 225px;
+    }
+    
+    .home-page .grow-your-baby-section .container .baby-image{
+        display: block;
+        position: relative;
+        right: 0;
+        left: 0;
+        top: 46px;
+        margin: 0 auto;
+    }
+    .home-page .grow-your-baby-section .heading{
+        font-size: 18px;
+    }
+    .home-page .grow-your-baby-section .container{
+        height: auto;
+        padding-top: 20px;
+        padding-bottom: 25px;
+    }
+    .home-page .note-container{
+        position: static;
+        width: 100%;
+        background-size: cover;
+        height: auto;
+        /*padding: 30px 10px 25px 61px;*/
+        background-image:  none!important;
+        background: #31A9B4;
+        padding: 15px 15px 10px 15px;
+        border-radius: 10px;
+    }
+    .home-page .get-started-section .heading{
+        font-size: 24px;
+    }
+    .home-page .get-started-section{
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }  
+    
+    
+    /*How to do it page CSSs*/
+    .how-we-do-it-page .how-we-do-it-hero-content-box .desc{
+        font-size: 16px;
+    }    
+    .how-we-do-it-page .how-we-do-it-hero-content-box .heading{
+        font-size: 26px;
+    }
+    .how-we-do-it-page .how-we-do-it-hero-section-back{
+        height: auto;
+        padding-top: 100px;
+        padding-bottom: 50px;
+    }
+    .how-we-do-it-page .how-we-do-it-hero-content-wrapper{
+        height: auto;
+    }
+    .how-we-do-it-page .how-we-do-it-hero-content-box{
+        position: static;
+    }
+    .how-we-do-it-page .marketing-department-section .heading{
+        font-size: 23px;
+    }
+    .how-we-do-it-page .single-column-content-section{
+        padding-bottom: 15px;
+    }
+    .how-we-do-it-page .marketing-department-list-box > li{
+        width: 49%;
+    }
+    .how-we-do-it-page .lets-talk-section .heading{
+        font-size: 24px;
+    }
+    
+    /*Servoce Page CSSs*/
+    .page-services .service-hero-content-box .desc{
+        font-size: 22px;
+    }
+    .page-services .service-hero-content-box .heading{
+        font-size: 38px;
+    }
+    .page-services .service-hero-section-content-wrapper{
+        height: auto;
+    }
+    .page-services .service-hero-section-back{
+        height: auto;
+    }
+    .page-services .service-hero-content-box{
+        position: static;
+        padding-top: 80px;
+        padding-bottom: 50px;
+    }
+    .page-services .lets-connect-section .heading{
+        font-size: 23px;
+    }
+    .page-services .lets-connect-section{
+        padding-top: 47px;
+        padding-bottom: 55px;
+    }
+    .page-services .about-service-section .heading{
+        font-size: 16px;
+        padding-top: 8px;
+    }
+    
+    /*Culture Page CSSs*/
+    .culture-page .culture-hero-section-back{
+        height: auto;
+    }
+    .culture-page .culture-hero-section-content-wrapper{
+        height: auto;
+    }
+    .culture-page .culture-hero-content-box{
+        width: 100%;
+        position: static;
+        padding-top: 70px;
+        padding-bottom: 30px;
+    }
+    .culture-page .culture-hero-content-box .heading{
+        font-size: 15px;
+    }
+    .culture-page .culture-hero-content-box .sub-heading{
+        font-size: 40px;
+    }    
+    .culture-page .our-culture-list-box li{
+        width: 32%;
+    }
+    .culture-page .win-it-value-section .heading{
+        letter-spacing: 4px;
+    }
+    .culture-page .single-column-content-section{
+        padding-bottom: 50px;
+    }
+    .culture-page .culture-book-section{
+        height: auto;
+        padding-bottom: 20px;
+    }
+    .culture-page .culture-book-section .heading{
+        font-size: 22px;
+    }
+    .culture-page .flip-and-footer-text-box{
+        padding-left: 0;
+    }    
+    .culture-page .flip-through-design-box{
+        font-size: 10px;
+        padding-top: 14px;
+    }
+    
+    /*Contact Us Page CSSs*/
+    .contact-page .contact-hero-section-back{
+        height: auto;
+    }
+    .contact-page .contact-hero-section-content-wrapper{
+        height: auto;
+    }
+    .contact-page .contact-hero-content-box{
+        width: 100%;
+        position: static;
+        padding-top: 70px;
+        padding-bottom: 30px;
+    }
+    .contact-page .contact-hero-content-box .heading{
+        font-size: 31px;
+    }
+    .contact-page .contact-details-section .heading{
+        font-size: 20px;
+    }
+    .contact-page .contact-details-section{
+        padding-bottom: 25px;
+    }
+    .contact-page .contact-us-map-section-back{
+        height: 250px;
+    }
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    /*Home page CSSs*/
+    .home-page .two-column-content-section .left-column-content{
+        font-size: 25px;
+    }
+    .home-page .grow-your-baby-section .container .baby-image{
+        display: none;
+    }
+    .home-page .grow-your-baby-section .heading{
+        font-size: 25px;
+    }
+    
+    .home-page .work-info-item-box{
+        height: auto;
+    }
+    .home-page .work-info-item-box .info-box{
+        width: 100%;
+        position: static;
+        display: block;
+    }
+    
+    /*How to do it page CSSs*/
+    .how-we-do-it-page .how-we-do-it-hero-content-box .heading{
+        font-size: 66px;
+    }
+    
+     /*Culture Page CSSs*/
+    .culture-page  .culture-book-section .heading{
+        font-size: 36px;
+    }   
+    .culture-page .culture-book-image{
+        width: 400px;
+    }
+    
+    
+    
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

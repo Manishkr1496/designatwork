@@ -1,0 +1,12 @@
+{
+    "autoload": {
+        "psr-4": {
+            "designatwork\\" : "classes/designatwork",
+            "MediaTown\\" : "lib/MediaTown"
+        }
+    },
+    "require": {
+        "myclabs/deep-copy": "^1.5",
+        "swiftmailer/swiftmailer": "^5.4"
+    }
+}

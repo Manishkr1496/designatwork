@@ -1,0 +1,162 @@
+/*Servoce Page CSSs*/
+.service-hero-section{
+    width: 100%;    
+}
+.service-hero-section-back{
+    height: 542px;
+}
+.service-hero-section-content-wrapper{
+    width: 100%;
+    height: 542px;
+    position: relative;
+}
+.service-hero-content-box{
+    width: 100%;
+    position: absolute;
+    bottom: 15%;
+    text-align: center;
+}
+.service-hero-content-box .heading{
+    /*font-size: 80px;*/
+    font-size: 68px;
+    color: #fff;
+    text-transform: uppercase;
+}
+.service-hero-content-box .desc{
+    /*font-size: 29.21px;*/
+    font-size: 22.21px;
+    color: #fff;
+    line-height: 1.4em;
+}
+
+.about-service-section{
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+.about-service-section .heading{
+    font-size: 18.59px;
+    color: #3f2b56;
+    text-transform: uppercase;
+}
+.about-service-section .heading .media-body{
+    padding-top: 14px;
+}
+.about-service-section .content{
+    font-size: 18px;
+    color: #3f2b56;
+    line-height: 1.5em;
+}
+.about-service-section .content span{
+    color: #00929f;
+    font-weight: bold;
+}
+.industries-list-box{
+    margin: 0;
+    padding-left: 15px;
+}
+.industries-list-box li{
+    font-size: 10px;
+    color: #3f2b56;
+    padding-bottom: 5px;
+}
+.industries-list-box li span{
+    font-size: 18px;
+    color: #3f2b56;
+}
+.other-services-section{
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 20px;
+    background-color: #00929F;
+}
+.other-services-list-box{
+    margin: 0;
+    padding: 0;
+}
+.other-services-list-box li{
+    display: block;
+    padding-bottom: 15px;
+    font-size: 18px;
+    color: #fff;
+    line-height: 1em;
+}
+.other-services-list-box li span{
+    font-size: 20px;
+    color: #3f2b56;
+    display: block;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+.lets-connect-section{
+    width: 100%;
+    padding-top: 60px;
+    padding-bottom: 70px;
+}
+.lets-connect-section .heading{
+    font-size: 30px;
+    color: #50456d;
+    text-transform: uppercase;
+}
+.lets-connect-section .heading span{
+    color: #00929f;
+}
+.lets-connect-section .contact-us-btn{
+    width: 180px;
+    height: 45px;
+    background-color: #fff;
+    border-color: #00919e;
+    padding-top: 12px;
+    border-radius: 0;
+    color: #00919e;
+    font-size: 14px;
+}
+.lets-connect-section .contact-us-btn:hover,
+.lets-connect-section .contact-us-btn:active,
+.lets-connect-section .contact-us-btn:focus{
+    color: #00919e;
+}
+
+
+
+@media(max-width: 767px){
+    .service-hero-content-box .desc{
+        font-size: 22px;
+    }
+    .service-hero-content-box .heading{
+        font-size: 38px;
+    }
+    .service-hero-section-content-wrapper{
+        height: auto;
+    }
+    .service-hero-section-back{
+        height: auto;
+    }
+    .service-hero-content-box{
+        position: static;
+        padding-top: 80px;
+        padding-bottom: 50px;
+    }
+    .lets-connect-section .heading{
+        font-size: 23px;
+    }
+    .lets-connect-section{
+        padding-top: 47px;
+        padding-bottom: 55px;
+    }
+    .about-service-section .heading{
+        font-size: 16px;
+        padding-top: 8px;
+    }
+    
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+

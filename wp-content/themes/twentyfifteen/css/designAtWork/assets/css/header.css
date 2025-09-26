@@ -1,0 +1,184 @@
+/*Header CSSs*/
+#header-container{
+    width: 100%;
+    height: 114px;
+    /*transition: all 0.4s ease 0s;*/
+    /*background-color: #3f2b56;*/
+    background-color: rgba(63, 43, 86, 0.95);
+    position: fixed;
+    top: 0;
+    z-index: 2000;
+}
+#header-container.stuck{
+    /*position: fixed;
+    top: 0;*/
+    height: 66px;
+    z-index: 1000;
+    background-color: rgba(63, 43, 86, 0.95);
+    /*opacity: 0.80;*/
+    box-shadow: 0 1px 3px rgba(33, 41, 49, 0.18);
+}
+#header-container.stuck .navbar-brand img{
+    width: 70px;
+}
+#header-container .navbar .navbar-nav{
+    margin-top: 25px;
+}
+#header-container.stuck .navbar .navbar-nav{
+    margin-top: 0px;
+}
+#header-container.stuck .navbar .navbar-brand{
+    padding: 10px;    
+}
+#header-container .navbar .navbar-brand{
+    padding: 15px;
+}
+#header-container .navbar{
+     margin-bottom: 0;
+}
+#header-container .navbar-toggle{
+    z-index: 500;
+}
+#header-container .navbar-toggle .icon-bar{
+    background: #fff;
+}
+.navbar-transparent{
+    padding: 0px!important;
+}
+#header-container .container{
+    max-width: 1470px!important; 
+    margin: 0 auto;
+    width: auto;
+}
+
+#header-container .navbar-nav>li{
+    float: none;
+    display: inline-block;
+    padding-right: 30px;
+    position: relative;
+}
+#header-container .navbar-nav>li > a{
+    font-size: 16px;
+    color: #fff;
+    display: inline-block;
+    border-bottom: 2px solid transparent;
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 5px;
+    white-space: pre; 
+    white-space: -moz-pre-wrap;
+    white-space: -hp-pre-wrap; 
+    white-space: -o-pre-wrap; 
+    white-space: -pre-wrap; 
+    white-space: pre-wrap; 
+    white-space: pre-line; 
+    word-wrap: break-word;  
+}
+#header-container .navbar-nav>li > a:hover,
+#header-container .navbar-nav>li > a:active,
+#header-container .navbar-nav>li > a:focus{
+    color: #fff;
+    border-bottom: 2px solid #00929f;
+    background-color: transparent;
+}
+#header-container .navbar-nav>li.active > a{
+    color: #fff;
+    border-bottom: 2px solid #00929f;
+    background-color: transparent;
+}
+#header-container .navbar-nav > li > .dropdown-menu{
+    border-radius: 0;
+    border-top: 2px solid #00919e;
+    margin-top: 5px;
+    padding-bottom: 15px;
+}
+.dropdown-menu > li > a{
+    font-size: 14px;
+    color: #3f2b56;
+    background-color: transparent;
+    padding-bottom: 1px;
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:active,
+.dropdown-menu > li > a:focus{
+    color: #00919e;
+    background-color: transparent!important;
+    background-image: none;
+}
+.navbar-nav > li > .dropdown-menu:after{
+    border-bottom: none;
+    background: none!important;
+}
+.navbar-nav > li > .dropdown-menu:before{
+    border-bottom: none;
+    background: none!important;
+}
+.navbar-right .dropdown-menu{
+    right: auto;
+}
+
+
+@media(max-width: 767px){
+    /*Header CSSs*/
+    #header-container{
+        height: 48px;
+    }
+    #header-container.stuck{
+        height: 48px;
+    }
+    #header-container .navbar .navbar-brand{
+        margin: 0;
+        padding: 10px;
+    }
+    #header-container .navbar-brand img{
+        width: 50px;
+    }
+    #header-container.stuck .navbar-brand img{
+        width: 50px;
+    }
+    #header-container .navbar-header .navbar-toggle{
+        margin-top: 6px;
+    } 
+}
+@media(min-width: 768px) and (max-width: 990px){ 
+    /*Header CSSs*/
+    #header-container .navbar .navbar-nav{
+        margin-top: 2px;
+    }
+    #header-container .navbar-nav>li{
+        padding-right: 10px;
+    }
+    #header-container .navbar-nav>li > a{
+        font-size: 14px;
+        margin: 6px 3px;
+    }
+    
+    #header-container.stuck .navbar .navbar-nav{
+        margin-top: 2px;
+    }
+    #header-container .navbar-brand img{
+        width: 65px;
+    }
+    #header-container.stuck .navbar-brand img{
+        width: 65px;   
+    }
+    #header-container .navbar .navbar-brand{
+        padding: 6px 15px;
+    }
+    #header-container.stuck .navbar .navbar-brand{
+        padding: 6px 15px;
+    }
+    #header-container{
+        height: 59px;
+    }
+    #header-container.stuck{
+        height: 59px;
+    }
+}
+@media(min-width: 991px) and (max-width: 1199px){ 
+    
+}
+@media(min-width: 1200px){ 
+    
+}
+
